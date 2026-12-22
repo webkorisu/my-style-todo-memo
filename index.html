@@ -76,7 +76,7 @@ button, input, textarea{ font-family:inherit; color:inherit; }
 .wrap{ max-width:520px; margin:0 auto; padding:0 16px 40px; }
 
 /* ===== ヘッダー ===== */
-header{ text-align:center; padding:12px 20px 18px; }
+header{ text-align:center; padding:18px 20px 24px; }
 @media (min-width:680px){ header{ padding:20px 20px 18px; } }
 header h1{
   font-family:'Zen Maru Gothic', sans-serif;
@@ -94,8 +94,15 @@ header h2{
   color:var(--text);
   letter-spacing:.14em;
   line-height:1.2;
-  margin-bottom:5px;
+  margin-bottom:3px;
 }
+header .plate{ display:inline-block; background:rgba(255,255,255,.93); border-radius:16px; padding:11px 30px 12px; box-shadow:0 1px 6px rgba(120,80,90,.10); }
+header .plate h1{ font-size:13px; margin-bottom:4px; }
+header .plate h2{ font-size:clamp(17px, 4.6vw, 21px); margin-bottom:0; }
+.brand-foot{ text-align:center; padding:14px 0 2px; }
+.brand-foot .brand{ background:rgba(255,255,255,.93); padding:3px 18px 4px; border-radius:12px; font-family:'Cormorant Garamond', serif; font-size:13px; font-weight:400; color:var(--brand, #A07080); display:inline-block; line-height:1.4; text-decoration:none; transition:opacity .15s; }
+.brand-foot .brand .brand-deco{ font-size:.75em; display:inline-block; vertical-align:.05em; }
+header .title-ja-sub.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0; padding:0; border:0; }
 header .title-ja-sub{
   font-family:'Zen Maru Gothic', sans-serif;
   font-size:12px;
@@ -204,6 +211,8 @@ header .data-hint{
 .card.memo-card.sel-first{ border-top-left-radius:0; }
 .card.memo-card.sel-last{ border-top-right-radius:0; }
 .card.achieve{ margin-top:12px; }
+.bgcard{ text-align:left !important; }
+.bgcard .bg-row{ text-align:left; }
 .add{ display:flex; align-items:flex-start; gap:8px; margin-bottom:14px; }
 .add textarea{
   flex:1;
@@ -382,9 +391,12 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 }
 .txt{
   flex:1;
+  min-width:0;
   font-size:15px;
   line-height:1.6;
-  word-break:break-word;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
   cursor:pointer;
 }
 .edit-tabs{
@@ -407,6 +419,9 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 .m-row{ display:flex; align-items:flex-start; gap:10px; }
 .m-row .no{ flex-shrink:0; width:1.4em; text-align:center; font-size:12px; font-weight:700; color:var(--text-sub); padding-top:10px; }
 .m-col{ flex:1; min-width:0; }
+.m-color{ margin:12px 0 16px; text-align:left; }
+.m-color-label{ font-size:12px; font-weight:700; color:var(--text-sub); letter-spacing:.06em; }
+.m-color .swatches{ margin-top:8px; }
 .swatches{ display:flex; gap:8px; margin-top:7px; padding-left:2px; }
 .sw{
   width:22px; height:22px; border-radius:50%;
@@ -491,6 +506,15 @@ html.has-photo body{ background-color:transparent !important; background-image:n
   transition:transform .12s;
 }
 .btn-cam:active{ transform:scale(.95); }
+/* スマホ：入力欄を広く（左右の余白をせまく） */
+@media (max-width:520px){
+  .wrap{ padding-left:10px; padding-right:10px; }
+  .card.memo-card{ padding:16px 10px 15px; }
+  .add{ gap:6px; }
+  .add textarea{ padding:11px 12px; }
+  .btn-cam{ width:42px; }
+  .btn-add{ padding:0 13px 2px; }
+}
 .thumb-btn{
   flex-shrink:0;
   padding:0; border:none; background:none;
@@ -589,6 +613,11 @@ html.has-photo body{ background-color:transparent !important; background-image:n
   white-space:nowrap; letter-spacing:.10em;
 }
 .sec-div::before, .sec-div::after{ content:''; flex:1; height:1px; background:var(--line-n-soft); }
+.ach-head{ width:100%; background:none; border:none; padding:0; cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent; margin-bottom:0; }
+.ach-sum{ font-size:12px; font-weight:700; color:var(--text-sub); letter-spacing:.06em; }
+.ach-body{ display:none; margin-top:14px; }
+.achieve.open .ach-body{ display:block; }
+.achieve.open .ach-head .data-note-arrow{ transform:rotate(180deg); }
 .total{ display:flex; align-items:baseline; justify-content:center; gap:8px; }
 .num{
   font-family:'Zen Maru Gothic', sans-serif;
@@ -757,7 +786,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 }
 .x-icon-btn svg{ fill:var(--text-sub); }
 .x-icon-btn:hover{ background:#faf5f6; border-color:var(--line-n); }
-.last-updated{ font-size:10px; color:var(--text-sub); letter-spacing:.04em; }
+.last-updated{ font-size:10px; color:var(--text-sub); letter-spacing:.04em; background:rgba(255,255,255,.9); padding:3px 10px; border-radius:10px; }
 @media (hover:hover){
   .x-icon-btn::after{
     content:attr(data-tooltip);
@@ -789,21 +818,17 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 <div class="wrap">
 
 <header>
-  <h1>着せ替えToDoメモ</h1>
-  <h2>My Style Todo Memo</h2>
-  <div class="title-ja-sub">着せ替えできる、やることメモ</div>
-  <a class="brand" href="https://webkorisu.github.io/yucchis-portal/" target="_blank" rel="noopener noreferrer" aria-label="✿ YUCCHIのアプリ一覧を開く"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></a>
-  <div class="data-hint">画像・データはこの端末の中だけで扱われます</div>
+  <div class="plate">
+    <h1>着せ替えToDoメモ</h1>
+    <h2>My Style Todo Memo</h2>
+  </div>
+  <div class="title-ja-sub sr-only">着せ替えできる、やることメモ</div>
 </header>
 
 <main>
   <div class="tabs" id="tabs" role="tablist" aria-label="メモのタブ"></div>
 
   <section class="card memo-card" id="memoCard">
-    <div class="first-hint" id="firstHint" hidden>
-      <span>タブを長押しすると、名前と色を変えられます。</span>
-      <button type="button" class="first-hint-x" id="firstHintX" aria-label="閉じる">×</button>
-    </div>
     <form class="add" id="addForm" autocomplete="off">
       <textarea id="addInput" rows="1" maxlength="140" placeholder="メモを入力" enterkeyhint="done" aria-label="メモを入力"></textarea>
       <button type="button" class="btn-cam" id="photoBtn" aria-label="写真を追加"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.2-1.8c.2-.3.5-.5.9-.5h4.4c.4 0 .7.2.9.5L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></button>
@@ -812,7 +837,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
     <input type="file" id="photoInput" accept="image/*" hidden>
     <div class="howto" aria-label="操作のヒント">
       <span class="howto-i"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>左にスワイプで完了</span>
-      <span class="howto-i"><svg width="10" height="14" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.4"/><circle cx="9" cy="3" r="1.4"/><circle cx="3" cy="8" r="1.4"/><circle cx="9" cy="8" r="1.4"/><circle cx="3" cy="13" r="1.4"/><circle cx="9" cy="13" r="1.4"/></svg>押さえて並べ替え</span>
+      <span class="howto-i"><svg width="10" height="14" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.4"/><circle cx="9" cy="3" r="1.4"/><circle cx="3" cy="8" r="1.4"/><circle cx="9" cy="8" r="1.4"/><circle cx="3" cy="13" r="1.4"/><circle cx="9" cy="13" r="1.4"/></svg>ドラッグで並べ替え</span>
     </div>
     <ul class="list" id="list"></ul>
     <p class="empty" id="empty">メモはまだありません。<br>上の入力欄から追加できます。</p>
@@ -827,21 +852,19 @@ html.has-photo body{ background-color:transparent !important; background-image:n
   
   </section>
 
-  <section class="card achieve" aria-live="polite">
-    <div class="sec-div"><span>達成の記録</span></div>
-    <div class="total"><span class="num" id="totalNum">0</span><span class="unit">件 完了</span></div>
-    <div class="bars" id="breakdown" role="list" aria-label="タブごとの完了数"></div>
-    <div class="pilenote" id="pileNote">タブごとの完了数です。</div>
+  <section class="card achieve" id="achieveCard" aria-live="polite">
+    <button type="button" class="sec-div ach-head" id="achHead" aria-expanded="false"><span>達成の記録</span><span class="ach-sum" id="achSum">0件</span><span class="data-note-arrow">▼</span></button>
+    <div class="ach-body">
+      <div class="total"><span class="num" id="totalNum">0</span><span class="unit">件 完了</span></div>
+      <div class="bars" id="breakdown" role="list" aria-label="タブごとの完了数"></div>
+      <div class="pilenote" id="pileNote">タブごとの完了数です。</div>
+    </div>
   </section>
 </main>
 
-<div class="notes">
-  <div class="data-note" id="bgNote">
-    <button type="button" class="data-note-btn" onclick="toggleNote('bgNote')">
-      <span>✿ 背景の着せ替え</span>
-      <span class="data-note-arrow">▼</span>
-    </button>
-    <div class="data-note-body">
+  <section class="card achieve bgcard" id="bgCard">
+    <button type="button" class="sec-div ach-head" id="bgHead" aria-expanded="false"><span>背景の着せ替え</span><span class="data-note-arrow">▼</span></button>
+    <div class="ach-body">
       <div class="bg-row">
         <div class="bg-label">模様</div>
         <div class="bg-chips" id="bgChips"></div>
@@ -849,6 +872,14 @@ html.has-photo body{ background-color:transparent !important; background-image:n
       <div class="bg-row" id="bgColorRow">
         <div class="bg-label">色</div>
         <div class="bg-swatches" id="bgSwatches"></div>
+      </div>
+      <div class="bg-row" id="bgVividRow">
+        <div class="bg-label">色のこさ</div>
+        <div class="bg-range"><span>淡く</span><input type="range" id="bgVivid" min="0" max="100" step="5"><span>そのまま</span></div>
+      </div>
+      <div class="bg-row" id="bgScaleRow">
+        <div class="bg-label">模様の大きさ</div>
+        <div class="bg-range"><span>小さく</span><input type="range" id="bgScale" min="40" max="220" step="10"><span>大きく</span></div>
       </div>
       <div id="bgPhotoRow" hidden>
         <div class="bg-row">
@@ -869,8 +900,9 @@ html.has-photo body{ background-color:transparent !important; background-image:n
       </div>
       <button type="button" class="bg-reset" id="bgReset">もとの背景にもどす</button>
     </div>
-  </div>
+  </section>
 
+<div class="notes">
   <div class="data-note" id="howNote">
     <button type="button" class="data-note-btn" onclick="toggleNote('howNote')">
       <span>✿ 使い方</span>
@@ -879,7 +911,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
     <div class="data-note-body">
       <p>入力欄にメモを書いて「追加」を押すと、リストに入ります。カメラのボタンで、写真のメモも残せます。</p>
       <p>メモを左にスワイプすると、完了になります。完了したメモは、「完了したメモ」から見返せます。</p>
-      <p>メモの左端の「≡」を押さえたまま上下に動かすと、順番を入れ替えられます。</p>
+      <p>メモの左端の点々マーク（⠿）を、ドラッグして上下に動かすと、順番を入れ替えられます。</p>
       <p>タブを長押しして、そのまま離すと、そのタブの名前と色を変えられます。名前を変えるときは、それまでの達成数を、記録として残すか、引き継ぐかを選べます。長押ししたまま横に動かすと、タブの順番を入れ替えられます。</p>
       <p>写真のメモは、タップすると拡大できます。</p>
       <p>背景の模様と色は、「背景の着せ替え」で好きに変えられます。</p>
@@ -927,9 +959,13 @@ html.has-photo body{ background-color:transparent !important; background-image:n
     <a href="https://x.com/yuttyan4444" target="_blank" rel="noopener noreferrer" aria-label="XでYUCCHIをフォロー" data-tooltip="Xへ" class="x-icon-btn">
       <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.254 5.622L18.244 2.25Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
     </a>
+    <button type="button" class="x-icon-btn" id="shareBtn" aria-label="このアプリをシェアする" data-tooltip="シェア">
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.500 9.300 6.800 9 6 9c-1.700 0-3 1.300-3 3s1.300 3 3 3c.8 0 1.500-.3 2-.8l7.100 4.200c-.1.2-.1.4-.1.600 0 1.600 1.300 2.900 2.900 2.900s2.900-1.300 2.900-2.900S19.600 16.100 18 16.100z"/></svg>
+    </button>
   </div>
-  <div class="last-updated">最終更新：2026.12.20</div>
+  <div class="last-updated">最終更新：2026.12.23</div>
 </div>
+<div class="brand-foot"><span class="brand"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></span></div>
 
 </div>
 
@@ -949,6 +985,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
     <h3 id="mTitle"></h3>
     <p id="mMsg"></p>
     <textarea id="mInput" rows="2" autocomplete="off"></textarea>
+    <div class="m-color" id="mColorBox" hidden><div class="m-color-label">メモの色</div><div class="swatches" id="mColor"></div></div>
     <div class="m-multi" id="mMulti" hidden></div>
     <div class="m-actions">
       <button type="button" class="m-btn danger" id="mDel" hidden>削除</button>
@@ -960,7 +997,19 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 
 <script>
 function toggleNote(id){ document.getElementById(id).classList.toggle('open'); }
+document.addEventListener('DOMContentLoaded', function(){ var bh = document.getElementById('bgHead'); if(bh) bh.addEventListener('click', function(){ var c = document.getElementById('bgCard'); var o = c.classList.toggle('open'); bh.setAttribute('aria-expanded', o ? 'true' : 'false'); }); var h = document.getElementById('achHead'); if(h) h.addEventListener('click', function(){ var c = document.getElementById('achieveCard'); var o = c.classList.toggle('open'); h.setAttribute('aria-expanded', o ? 'true' : 'false'); }); });
 function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date.now(); }
+function shareApp(){
+  var url = 'https://webkorisu.github.io/my-style-todo-memo/';
+  var title = '着せ替えToDoメモ ✿ YUCCHI ✿';
+  var text = '背景を着せ替えできる、やることメモ';
+  if(navigator.share){
+    navigator.share({ title: title, text: text, url: url }).catch(function(){});
+  }else{
+    window.open('https://x.com/intent/post?text=' + encodeURIComponent(title + '\n' + text) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
+  }
+}
+document.addEventListener('DOMContentLoaded', function(){ var b = document.getElementById('shareBtn'); if(b) b.addEventListener('click', shareApp); });
 
 (function(){
   'use strict';
@@ -973,7 +1022,7 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
   var ITEM_MAX = 100;
   var PHOTO_MAX = 30;
   var PAST_MAX = 20;
-  var BG_PATTERNS = ['plain', 'check', 'dots', 'stripe', 'heart', 'photo'];
+  var BG_PATTERNS = ['plain', 'check', 'tartan', 'houndstooth', 'dots', 'stripe', 'heart', 'floret', 'photo'];
   var BG_OLD = { '#F4C4D0': '#F2A7BC', '#F7CDB8': '#F5B994', '#F4E3A1': '#F2D675', '#BFE3D0': '#93D3B5', '#BBD8F0': '#8FC3EA', '#D4C6EC': '#B9A4E3', '#D5CFCF': '#BDB5B5' };   /* 以前の淡い色は、新しい色に置きかえる */
   var DB_NAME = 'yucchiSimpleMemoPhotos';   /* 変更しないこと（写真が消えます） */
   var COLORS = [
@@ -999,7 +1048,7 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
       log: [],
       past: [],
       hintSeen: false,
-      bg: { pattern: 'check', color: '#F2A7BC', layout: 'cover', tile: 120, clear: 55 },
+      bg: { pattern: 'check', color: '#F2A7BC', layout: 'cover', tile: 120, clear: 55, vivid: 0, scale: 100 },
       tabs: DEFAULT_TABS.map(function(n, i){ return { name: n, color: DEFAULT_COLORS[i], items: [], done: 0, history: [] }; })
     };
   }
@@ -1018,7 +1067,7 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
               name: String(t.name || DEFAULT_TABS[i]).slice(0, 5),
               color: (c >= 0 && c < COLORS.length) ? c : DEFAULT_COLORS[i],
               items: items.filter(function(x){ return x && typeof x.t === 'string'; })
-                          .map(function(x){ var o = { id: String(x.id || uid()), t: x.t }; var th = cleanTh(x.th); if(th) o.th = th; return o; }),
+                          .map(function(x){ var o = { id: String(x.id || uid()), t: x.t }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(mc >= 0 && mc < 6) o.c = mc; return o; }),
               done: Math.max(0, parseInt(t.done, 10) || 0),
               history: (Array.isArray(t.history) ? t.history : [])
                 .filter(function(x){ return x && typeof x.t === 'string'; })
@@ -1026,11 +1075,14 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
                 .slice(0, HIST_MAX)
             };
           });
-          s.bg = (s.bg && BG_PATTERNS.indexOf(s.bg.pattern) >= 0 && /^#[0-9a-fA-F]{6}$/.test(s.bg.color || ''))
-            ? { pattern: s.bg.pattern, color: (BG_OLD[s.bg.color.toUpperCase()] || s.bg.color) } : { pattern: 'check', color: '#F2A7BC' };
-          s.bg.layout = (s.bg.layout === 'tile') ? 'tile' : 'cover';
-          s.bg.tile = Math.min(260, Math.max(60, parseInt(s.bg.tile, 10) || 120));
-          s.bg.clear = Math.min(100, Math.max(0, isNaN(parseInt(s.bg.clear, 10)) ? 55 : parseInt(s.bg.clear, 10)));
+          var ob = s.bg || {};
+          s.bg = (BG_PATTERNS.indexOf(ob.pattern) >= 0 && /^#[0-9a-fA-F]{6}$/.test(ob.color || ''))
+            ? { pattern: ob.pattern, color: (BG_OLD[ob.color.toUpperCase()] || ob.color) } : { pattern: 'check', color: '#F2A7BC' };
+          s.bg.layout = (ob.layout === 'tile') ? 'tile' : 'cover';
+          s.bg.tile = Math.min(260, Math.max(60, parseInt(ob.tile, 10) || 120));
+          s.bg.scale = Math.min(220, Math.max(40, parseInt(ob.scale, 10) || 100));
+          s.bg.vivid = Math.min(100, Math.max(0, parseInt(ob.vivid, 10) || 0));
+          s.bg.clear = Math.min(100, Math.max(0, isNaN(parseInt(ob.clear, 10)) ? 55 : parseInt(ob.clear, 10)));
           s.hintSeen = (s.hintSeen === undefined) ? true : !!s.hintSeen;   /* 以前のデータは、お知らせを出さない */
           s.cur = Math.min(4, Math.max(0, parseInt(s.cur, 10) || 0));
           s.past = (Array.isArray(s.past) ? s.past : []).filter(function(x){ return x && typeof x.name === 'string'; })
@@ -1111,6 +1163,7 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
 
       var row = document.createElement('div');
       row.className = 'memo';
+      if(it.c !== undefined && COLORS[it.c] && !COLORS[it.c].none){ row.style.background = COLORS[it.c].t; row.style.borderColor = COLORS[it.c].l; }
 
       var txt = document.createElement('span');
       txt.className = 'txt';
@@ -1145,6 +1198,7 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
   function renderStats(pop){
     var total = totalDone();
     $total.textContent = String(total);
+    var sm = document.getElementById('achSum'); if(sm) sm.textContent = total + '件';
     if(pop){
       $total.classList.remove('bump');
       void $total.offsetWidth;
@@ -1312,11 +1366,18 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
   });
 
   /* ===== 背景の着せ替え ===== */
-  var BG_NAMES = { plain: '無地', check: 'チェック', dots: '水玉', stripe: 'ストライプ', heart: 'ハート', photo: '写真' };
+  var BG_NAMES = { plain: '無地', check: 'ギンガム', dots: '水玉', stripe: 'ストライプ', heart: 'ハート', tartan: 'タータン', houndstooth: '千鳥格子', floret: '小花', photo: '写真' };
   var BG_COLORS = ['#F2A7BC', '#F5B994', '#F2D675', '#93D3B5', '#8FC3EA', '#B9A4E3', '#BDB5B5'];
   function hexToRgb(h){ return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
   function mixWhite(rgb, t){ return rgb.map(function(v){ return Math.round(v * (1 - t) + 255 * t); }); }
   function toHex(rgb){ return '#' + rgb.map(function(v){ return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); }
+  var vividT = 0;
+  function A(a){ return (a + (1 - a) * vividT).toFixed(2); }
+  function flowerG(x, y, pr, rad, c){
+    var g = "<g transform='translate(" + x + " " + y + ")'><g fill='rgb(" + c + ")' fill-opacity='" + A(.5) + "'>";
+    for(var i = 0; i < 5; i++){ var a = i / 5 * 6.2832 - 1.5708; g += "<circle cx='" + (Math.cos(a) * rad).toFixed(1) + "' cy='" + (Math.sin(a) * rad).toFixed(1) + "' r='" + pr + "'/>"; }
+    return g + "</g><circle r='" + (pr * 0.55).toFixed(1) + "' fill='#FFFFFF' fill-opacity='.9'/></g>";
+  }
   function applyBg(){
     var bg = state.bg, rgb = hexToRgb(bg.color);
     var usePhoto = (bg.pattern === 'photo' && !!bgPhotoUrl);
@@ -1331,26 +1392,52 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
       lay.style.backgroundPosition = '0 0, center';
     }
     var lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
-    if(lum < 0.6) rgb = mixWhite(rgb, 0.45);          /* 濃い色は、文字が読めるようにやわらげる */
+    vividT = (bg.vivid || 0) / 100;
+    if(lum < 0.6) rgb = mixWhite(rgb, 0.45 * (1 - vividT));          /* 濃い色は、文字が読めるようにやわらげる */
     var c = rgb.join(',');
     var root = document.documentElement.style;
-    var base = toHex(mixWhite(rgb, bg.pattern === 'plain' ? 0.82 : 0.92));
+    var base = toHex(mixWhite(rgb, bg.pattern === 'plain' ? 0.82 * (1 - vividT) : 0.92));
     if(bg.pattern === 'photo' && !usePhoto) base = '#FDF6F8';
     var img = 'none', size = 'auto', pos = '0 0';
     if(bg.pattern === 'check'){
-      img = 'linear-gradient(90deg, rgba(' + c + ',.27) 50%, transparent 50%), linear-gradient(rgba(' + c + ',.27) 50%, transparent 50%)';
+      img = 'linear-gradient(90deg, rgba(' + c + ',' + A(.27) + ') 50%, transparent 50%), linear-gradient(rgba(' + c + ',' + A(.27) + ') 50%, transparent 50%)';
       size = '28px 28px';
     }else if(bg.pattern === 'dots'){
-      img = 'radial-gradient(circle, rgba(255,255,255,.95) 0 5px, transparent 5.5px), radial-gradient(circle, rgba(' + c + ',.38) 0 3px, transparent 3.5px)';
-      size = '44px 44px'; pos = '0 0, 22px 22px';
+      var dg = 'radial-gradient(circle, rgba(' + c + ',' + A(.42) + ') 0 4px, transparent 4.6px)';
+      img = dg + ', ' + dg;
+      size = '30px 30px'; pos = '0 0, 15px 15px';
+    }else if(bg.pattern === 'tartan'){
+      var dk = rgb.map(function(v){ return Math.round(v * 0.55); }).join(',');
+      img = 'linear-gradient(90deg, rgba(' + c + ',' + A(.26) + ') 0 34%, transparent 34% 100%), linear-gradient(rgba(' + c + ',' + A(.26) + ') 0 34%, transparent 34% 100%),'
+          + 'linear-gradient(90deg, transparent 0 50%, rgba(' + dk + ',.30) 50% 54%, transparent 54% 66%, rgba(255,255,255,.7) 66% 68%, transparent 68% 100%),'
+          + 'linear-gradient(transparent 0 50%, rgba(' + dk + ',.30) 50% 54%, transparent 54% 66%, rgba(255,255,255,.7) 66% 68%, transparent 68% 100%)';
+      size = '84px 84px';
+    }else if(bg.pattern === 'houndstooth'){
+      var u = 5, hr = '';
+      for(var hy = 0; hy < 8; hy++){ for(var hx = 0; hx < 8; hx++){
+        var warpDark = hx < 4, weftDark = hy < 4, dark = ((hx + hy) % 4 < 2) ? warpDark : weftDark;
+        if(dark) hr += "<rect x='" + (hx * u) + "' y='" + (hy * u) + "' width='" + u + "' height='" + u + "'/>";
+      } }
+      var hsv = "<svg xmlns='http://www.w3.org/2000/svg' width='" + (8 * u) + "' height='" + (8 * u) + "' shape-rendering='crispEdges'><g fill='rgb(" + c + ")' fill-opacity='" + A(.4) + "'>" + hr + "</g></svg>";
+      img = 'url("data:image/svg+xml,' + encodeURIComponent(hsv) + '")';
+      size = (8 * u) + 'px ' + (8 * u) + 'px';
+    }else if(bg.pattern === 'floret'){
+      var ssv = "<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'>" + flowerG(16, 18, 3, 4.2, c) + flowerG(62, 36, 2.6, 3.6, c) + flowerG(30, 68, 2.8, 3.9, c) + "</svg>";
+      img = 'url("data:image/svg+xml,' + encodeURIComponent(ssv) + '")';
+      size = '88px 88px';
     }else if(bg.pattern === 'stripe'){
-      img = 'repeating-linear-gradient(90deg, rgba(' + c + ',.26) 0 14px, transparent 14px 28px)';
-      size = 'auto';
+      img = 'linear-gradient(90deg, rgba(' + c + ',' + A(.26) + ') 50%, transparent 50%)';
+      size = '28px 28px';
     }else if(bg.pattern === 'heart'){
       var hp = 'M12 21.2 10.6 20C5.6 15.5 2.3 12.5 2.3 8.8 2.3 5.8 4.6 3.5 7.6 3.5c1.7 0 3.4.8 4.4 2.1 1-1.3 2.7-2.1 4.4-2.1 3 0 5.3 2.3 5.3 5.3 0 3.7-3.3 6.7-8.3 11.2L12 21.2z';
-      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='" + toHex(rgb) + "' fill-opacity='.5'><path transform='translate(3,3) scale(.62)' d='" + hp + "'/><path transform='translate(25,25) scale(.62)' d='" + hp + "'/></g></svg>";
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='" + toHex(rgb) + "' fill-opacity='" + A(.5) + "'><path transform='translate(3,3) scale(.62)' d='" + hp + "'/><path transform='translate(25,25) scale(.62)' d='" + hp + "'/></g></svg>";
       img = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
       size = '44px 44px';
+    }
+    var kk = (bg.scale || 100) / 100;
+    if(kk !== 1){
+      var scl = function(t){ return t.replace(/(\d+(?:\.\d+)?)px/g, function(m, n){ return (parseFloat(n) * kk).toFixed(1) + 'px'; }); };
+      size = scl(size); pos = scl(pos);
     }
     root.setProperty('--bg', base);
     root.setProperty('--pat', img);
@@ -1390,6 +1477,10 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
     cu.appendChild(inp); sw.appendChild(cu);
     var isPhoto = state.bg.pattern === 'photo';
     document.getElementById('bgColorRow').hidden = isPhoto;
+    document.getElementById('bgVividRow').hidden = isPhoto;
+    document.getElementById('bgVivid').value = state.bg.vivid || 0;
+    document.getElementById('bgScaleRow').hidden = isPhoto || state.bg.pattern === 'plain';
+    document.getElementById('bgScale').value = state.bg.scale || 100;
     document.getElementById('bgPhotoRow').hidden = !isPhoto;
     document.getElementById('bgPhotoBtn').textContent = bgPhotoUrl ? '写真を選びなおす' : '写真を選ぶ';
     document.getElementById('bgPhotoDel').hidden = !bgPhotoUrl;
@@ -1411,6 +1502,10 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
   }
   document.getElementById('bgTile').addEventListener('input', function(){ state.bg.tile = parseInt(this.value, 10); applyBg(); });
   document.getElementById('bgTile').addEventListener('change', function(){ save(); });
+  document.getElementById('bgScale').addEventListener('input', function(){ state.bg.scale = parseInt(this.value, 10); applyBg(); });
+  document.getElementById('bgScale').addEventListener('change', function(){ save(); });
+  document.getElementById('bgVivid').addEventListener('input', function(){ state.bg.vivid = parseInt(this.value, 10); applyBg(); });
+  document.getElementById('bgVivid').addEventListener('change', function(){ save(); });
   document.getElementById('bgClear').addEventListener('input', function(){ state.bg.clear = parseInt(this.value, 10); applyBg(); });
   document.getElementById('bgClear').addEventListener('change', function(){ save(); });
   document.getElementById('bgPhotoBtn').addEventListener('click', function(){ document.getElementById('bgPhotoInput').click(); });
@@ -1441,13 +1536,13 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
   });
   document.getElementById('bgReset').addEventListener('click', function(){
     idbDel('__bg__').catch(function(){}); bgPhotoUrl = null;
-    state.bg = { pattern: 'check', color: '#F2A7BC', layout: 'cover', tile: 120, clear: 55 }; save(); applyBg(); renderBgUI();
+    state.bg = { pattern: 'check', color: '#F2A7BC', layout: 'cover', tile: 120, clear: 55, vivid: 0, scale: 100 }; save(); applyBg(); renderBgUI();
   });
 
   var $firstHint = document.getElementById('firstHint');
-  function syncHint(){ $firstHint.hidden = !!state.hintSeen; }
+  function syncHint(){ if($firstHint) $firstHint.hidden = !!state.hintSeen; }
   function dismissHint(){ if(!state.hintSeen){ state.hintSeen = true; save(); } syncHint(); }
-  document.getElementById('firstHintX').addEventListener('click', dismissHint);
+  var $fhx = document.getElementById('firstHintX'); if($fhx) $fhx.addEventListener('click', dismissHint);
 
   function renderAll(){
     syncHint();
@@ -1902,10 +1997,12 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
       openModal({
         title: 'メモの編集',
         input: { value: it.t, max: 140, placeholder: 'メモを入力' },
+        colorPick: { value: it.c },
         ok: '保存',
-        onOk: function(v){
+        onOk: function(v, cs){
           if(!v && !it.th){ return; }
           it.t = v;
+          if(cs >= 0 && cs < 6) it.c = cs; else delete it.c;
           save();
           renderList();
         }
@@ -1949,7 +2046,7 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
   var $mOk = document.getElementById('mOk');
   var $mDel = document.getElementById('mDel');
   var $mCancel = document.getElementById('mCancel');
-  var modalOpts = null;
+  var modalOpts = null, colorSel = 6;
 
   /* msg には、このファイルの中で決めた文字だけを入れる（<br>のため innerHTML を使用） */
   function openModal(o){
@@ -1959,6 +2056,21 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
     $mMsg.hidden = !o.msg;
     $mMulti.hidden = true;
     $mMulti.innerHTML = '';
+    colorSel = 6;
+    var $cb = document.getElementById('mColorBox'), $cs = document.getElementById('mColor');
+    $cb.hidden = !o.colorPick; $cs.innerHTML = '';
+    if(o.colorPick){
+      colorSel = (o.colorPick.value !== undefined && COLORS[o.colorPick.value]) ? o.colorPick.value : 6;
+      COLORS.forEach(function(c, ci){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sw' + (c.none ? ' sw-none' : '');
+        b.style.background = c.none ? '#FFFFFF' : c.f;
+        b.setAttribute('aria-label', c.none ? '色なし' : c.n);
+        b.setAttribute('aria-pressed', ci === colorSel ? 'true' : 'false');
+        b.addEventListener('click', function(){ colorSel = ci; Array.prototype.forEach.call($cs.children, function(x, xi){ x.setAttribute('aria-pressed', xi === ci ? 'true' : 'false'); }); });
+        $cs.appendChild(b);
+      });
+    }
     if(o.multi){
       $mInput.hidden = true;
       o.multi.forEach(function(m, n){
@@ -2027,7 +2139,7 @@ function reloadLatestVersion(){ location.href = location.pathname + '?v=' + Date
       ? Array.prototype.map.call($mMulti.querySelectorAll('.m-row'), function(row){ return { name: row.querySelector('input').value.trim(), color: parseInt(row.dataset.color, 10) }; })
       : (o.input ? $mInput.value.trim() : null);
     closeModal();
-    if(o.onOk) o.onOk(v);
+    if(o.onOk) o.onOk(v, colorSel);
   });
   $mDel.addEventListener('click', function(){
     var o = modalOpts;
