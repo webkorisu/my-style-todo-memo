@@ -1071,7 +1071,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
               done: Math.max(0, parseInt(t.done, 10) || 0),
               history: (Array.isArray(t.history) ? t.history : [])
                 .filter(function(x){ return x && typeof x.t === 'string'; })
-                .map(function(x){ var o = { id: String(x.id || uid()), t: x.t, at: parseInt(x.at, 10) || 0 }; var th = cleanTh(x.th); if(th) o.th = th; return o; })
+                .map(function(x){ var o = { id: String(x.id || uid()), t: x.t, at: parseInt(x.at, 10) || 0 }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(mc >= 0 && mc < 6) o.c = mc; return o; })
                 .slice(0, HIST_MAX)
             };
           });
@@ -1345,6 +1345,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       var h = tab.history.splice(idx, 1)[0];
       var back = { id: h.id, t: h.t };
       if(h.th) back.th = h.th;
+      if(h.c !== undefined) back.c = h.c;
       tab.items.unshift(back);
       tab.done = Math.max(0, tab.done - 1);
       var lk = state.log.lastIndexOf(state.cur);
@@ -1736,6 +1737,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     tab.done += 1;
     var hEntry = { id: item.id, t: item.t, at: Date.now() };
     if(item.th) hEntry.th = item.th;
+    if(item.c !== undefined) hEntry.c = item.c;
     tab.history.unshift(hEntry);
     while(tab.history.length > HIST_MAX){
       var old = tab.history.pop();
