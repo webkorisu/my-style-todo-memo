@@ -35,7 +35,7 @@
   --bg:#FDF6F8;
   --pat:linear-gradient(90deg, rgba(242,167,188,.27) 50%, transparent 50%), linear-gradient(rgba(242,167,188,.27) 50%, transparent 50%);
   --pat-size:28px 28px;
-  --pat-pos:0 0;
+  --pat-pos:calc(50% + 7px) 0;
   --surface:#FFFFFF;
   --primary:#E8D4D4;
   --secondary:#F5E4E7;
@@ -235,18 +235,20 @@ header .data-hint{
 .btn-add{
   display:flex; align-items:center; justify-content:center;
   background:var(--stitch, #EBC6CD);
-  border:none;
   border-radius:var(--radius-sm);
+  flex-shrink:0;
+  width:46px;
   height:46px;
-  padding:0 18px 2px;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.06em;
+  padding:0;
+  border-style:solid;
+  border-width:6px;
+  border-color:rgba(255,255,255,.65) rgba(255,255,255,.3) rgba(120,80,90,.16) rgba(255,255,255,.3);
+  box-shadow:0 0 5px rgba(120,80,90,.2);
   color:var(--text);
   cursor:pointer;
-  transition:transform .12s;
+  transition:transform .08s, box-shadow .08s;
 }
-.btn-add:active{ transform:scale(.97); }
+.btn-add:active{ transform:scale(.96); border-color:rgba(120,80,90,.16) rgba(255,255,255,.3) rgba(255,255,255,.65) rgba(255,255,255,.3); }
 
 .bg-layer-dummy{}
 #bgLayer{ position:fixed; top:0; left:0; right:0; bottom:0; z-index:-1; pointer-events:none; display:none; }
@@ -458,9 +460,9 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 }
 .hist-btn b{ font-weight:700; color:var(--text); margin-left:8px; display:inline-block; }
 @keyframes histGlow{
-  0%  { background:#FFFFFF; border-color:var(--border); box-shadow:0 0 0 0 transparent; }
+  0%  { background:#FFFFFF; border-color:var(--stitch, var(--border)); box-shadow:0 0 0 0 transparent; }
   22% { background:var(--card-bg, #FBF0F2); border-color:var(--accent, var(--border)); box-shadow:0 0 14px 3px var(--stitch, var(--border)); }
-  100%{ background:#FFFFFF; border-color:var(--border); box-shadow:0 0 0 0 transparent; }
+  100%{ background:#FFFFFF; border-color:var(--stitch, var(--border)); box-shadow:0 0 0 0 transparent; }
 }
 @keyframes countPop{ 0%{ transform:scale(1); } 30%{ transform:scale(1.4); } 100%{ transform:scale(1); } }
 @keyframes itemNew{ 0%{ background:var(--card-bg, #FBF0F2); } 100%{ background:transparent; } }
@@ -499,13 +501,17 @@ html.has-photo body{ background-color:transparent !important; background-image:n
   height:46px;
   display:flex; align-items:center; justify-content:center;
   background:#FFFFFF;
-  border:1.5px solid var(--stitch, var(--border));
+  border-style:solid;
+  border-width:6px;
+  border-color:#FCF7F8 #F5ECEE #E4D3D7 #F5ECEE;
   border-radius:var(--radius-sm);
+  box-shadow:0 0 5px rgba(120,80,90,.2);
   color:var(--text-sub);
   cursor:pointer;
   transition:transform .12s;
 }
-.btn-cam:active{ transform:scale(.95); }
+.btn-cam svg{ flex-shrink:0; }
+.btn-cam:active{ transform:scale(.96); border-color:#E4D3D7 #F5ECEE #FCF7F8 #F5ECEE; }
 /* スマホ：入力欄を広く（左右の余白をせまく） */
 @media (max-width:520px){
   .wrap{ padding-left:10px; padding-right:10px; }
@@ -513,7 +519,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
   .add{ gap:6px; }
   .add textarea{ padding:11px 12px; }
   .btn-cam{ width:42px; }
-  .btn-add{ padding:0 13px 2px; }
+  .btn-add{ width:42px; }
 }
 .thumb-btn{
   flex-shrink:0;
@@ -808,6 +814,70 @@ html.has-photo body{ background-color:transparent !important; background-image:n
   }
   .x-icon-btn:hover::after{ opacity:.88; transform:translateY(0); }
 }
+/* ===== 紙のカードが少し浮いた感じ（やわらかい影） ===== */
+header .plate, .card.memo-card, .card.achieve, .data-note{ box-shadow:0 5px 14px rgba(120,80,90,.20); }
+.tab{ box-shadow:0 -1px 7px rgba(120,80,90,.16); }
+.add{ flex-wrap:wrap; row-gap:12px; }
+.input-wrap{ flex:0 0 100%; min-width:0; display:flex; }
+/* 入力欄の下に、カメラと＋を半分ずつ */
+.add .btn-cam, .add .btn-add{ flex:1 1 0; width:auto; height:42px; border-width:5px; }
+/* カメラのふちも、タブの色に合わせる（中の面は白） */
+.add .btn-cam{ background:var(--stitch, #EBC6CD); box-shadow:inset 0 0 0 40px #FFFFFF, 0 0 5px rgba(120,80,90,.2); border-color:rgba(255,255,255,.72) rgba(255,255,255,.5) rgba(255,255,255,.08) rgba(255,255,255,.5); }
+.add .btn-cam:active{ border-color:rgba(255,255,255,.08) rgba(255,255,255,.5) rgba(255,255,255,.72) rgba(255,255,255,.5); }
+/* 写真メモも、文字だけのメモと同じ高さに */
+.memo .thumb-btn{ width:34px; height:34px; margin:-5px 0; border-radius:8px; }
+.memo .thumb-btn img{ border-radius:8px; }
+/* 操作のヒントは、下のメモの説明だとわかるように寄せる */
+.howto{ margin:0 0 8px; }
+.card.memo-card::before{ display:none; }
+/* メモ一覧だけを点線で囲む（メモがないときは枠なし） */
+.memo-box.has{ margin-top:22px; padding:14px 16px 4px; border:1.5px dashed var(--accent, #DDB0BA); border-radius:16px; }
+/* 入力欄・メモ・完了したメモの線も、タブの色に合わせる */
+.add textarea:focus{ border-color:var(--accent, #D9A9B4); }
+.memo, .hist, .hist-body, .hist-item, .h-btn, .memo .thumb-btn img{ border-color:var(--stitch, var(--border)); }
+.memo-card .item .bg{ background:var(--stitch, #F2D6DC); }
+.memo-box .item{ margin-bottom:12px; }
+.memo-box .howto{ margin-bottom:12px; }
+/* 入力欄とボタンの幅を、メモ一覧に合わせる */
+.memo-card .add{ padding:0 17.5px; }
+/* 完了したメモ：独立した枠（達成の記録と同じ形） */
+.histcard .hist{ margin:0; border:none; border-radius:0; background:transparent; overflow:visible; }
+.histcard .ach-head{ margin-bottom:0; }
+.histcard .hist-body{ margin-top:14px; padding:6px 0 0; text-align:left; }
+.histcard .hist-empty, .histcard .hist-note{ text-align:center; }
+.histcard.flash{ animation:cardGlow 1.1s ease-out; }
+@keyframes cardGlow{ 22%{ background:var(--card-bg, #FBF0F2); border-color:var(--accent, #DDB0BA); box-shadow:0 0 14px 3px var(--stitch, #EBC6CD); } }
+@media (prefers-reduced-motion: reduce){ .histcard.flash{ animation:none; } }
+/* カテゴリー */
+.cat-bar{ flex:0 0 100%; display:flex; flex-wrap:wrap; justify-content:flex-start; gap:6px; margin:-2px 0; }
+.cat-chip{ display:inline-flex; align-items:center; gap:5px; background:#fff; border:1.5px dashed var(--cl); border-radius:999px; padding:2px 11px 4px; font-size:11px; font-weight:500; color:var(--text-sub); cursor:pointer; }
+.cat-chip[aria-pressed="true"]{ background:linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)), var(--cf); border-style:solid; color:var(--text); font-weight:700; }
+.cat-edit{ display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:30px; padding:3px 9px 4px; background:#fff; border:1.5px solid var(--stitch, var(--border)); border-radius:999px; font-size:11px; font-weight:700; color:var(--text-sub); cursor:pointer; }
+.cat-head{ display:flex; align-items:center; gap:8px; margin:4px 2px 8px; }
+.cat-head span{ background:linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)), var(--cf); border-radius:999px; padding:2px 12px 4px; font-size:11px; font-weight:700; color:var(--text); }
+.h-cat{ display:inline-block; background:linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)), var(--cf); border-radius:999px; padding:0 9px 2px; margin-right:8px; color:var(--text); }
+.m-cat{ display:flex; align-items:center; gap:10px; }
+.m-cat i{ flex-shrink:0; width:22px; height:22px; border-radius:50%; }
+.modal .m-cat input{ margin:0; padding:6px 12px; }
+.modal .m-multi{ gap:8px; }
+/* カメラと＋を少し下げる */
+.add .btn-cam, .add .btn-add{ margin-top:6px; }
+/* カテゴリーどうしの間を空ける */
+.cat-head{ margin-top:26px; }
+.cat-head:first-child{ margin-top:4px; }
+/* 選んだタブの影は下を切って、カードとの境に線が出ないようにする */
+.tab[aria-selected="true"]:not(.lifting){ clip-path:inset(-10px -10px 0 -10px); margin-bottom:-3px; padding-bottom:10.5px; }
+/* 入力欄の枠を少し目立たせる（タブの色に合わせる） */
+.add textarea{ border:2px solid var(--accent, #DDB0BA); box-shadow:0 2px 7px rgba(120,80,90,.14); }
+.add textarea:focus{ box-shadow:0 0 0 3px var(--stitch, #EBC6CD); }
+/* 下の小物も少し浮かせる */
+.x-icon-btn, .last-updated, .brand-foot .brand{ box-shadow:0 3px 9px rgba(120,80,90,.22); }
+/* ヘッダー：小さめ・英語を主役に。上はスマホの時計まわりを避ける */
+header{ padding:calc(30px + env(safe-area-inset-top, 0px)) 20px 20px; }
+header .plate{ padding:7px 24px 8px; border-radius:14px; }
+header .plate h1{ font-size:11px; letter-spacing:.14em; margin-bottom:0; }
+header .plate h2{ font-size:clamp(19px, 5.4vw, 23px); letter-spacing:.08em; }
+@media (min-width:680px){ header{ padding:calc(22px + env(safe-area-inset-top, 0px)) 20px 18px; } }
 @media (prefers-reduced-motion: reduce){
   .blk.pop, .num.bump{ animation:none; }
 }
@@ -830,26 +900,30 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 
   <section class="card memo-card" id="memoCard">
     <form class="add" id="addForm" autocomplete="off">
-      <textarea id="addInput" rows="1" maxlength="140" placeholder="メモを入力" enterkeyhint="done" aria-label="メモを入力"></textarea>
+      <div class="input-wrap">
+        <textarea id="addInput" rows="1" maxlength="140" placeholder="メモを入力" enterkeyhint="done" aria-label="メモを入力"></textarea>
+      </div>
+      <div class="cat-bar" id="catBar"></div>
       <button type="button" class="btn-cam" id="photoBtn" aria-label="写真を追加"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.2-1.8c.2-.3.5-.5.9-.5h4.4c.4 0 .7.2.9.5L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg></button>
-      <button type="submit" class="btn-add">追加</button>
+      <button type="submit" class="btn-add" aria-label="追加"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
     <input type="file" id="photoInput" accept="image/*" hidden>
+    <div class="memo-box" id="memoBox">
     <div class="howto" aria-label="操作のヒント">
       <span class="howto-i"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>左にスワイプで完了</span>
       <span class="howto-i"><svg width="10" height="14" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.4"/><circle cx="9" cy="3" r="1.4"/><circle cx="3" cy="8" r="1.4"/><circle cx="9" cy="8" r="1.4"/><circle cx="3" cy="13" r="1.4"/><circle cx="9" cy="13" r="1.4"/></svg>ドラッグで並べ替え</span>
     </div>
     <ul class="list" id="list"></ul>
+    </div>
     <p class="empty" id="empty">メモはまだありません。<br>上の入力欄から追加できます。</p>
-    <div class="sep" aria-hidden="true"></div>
+  
+  </section>
+
+  <section class="card achieve histcard" id="histCard">
     <div class="hist" id="hist">
-      <button type="button" class="hist-btn" id="histBtn" aria-expanded="false">
-        <span>完了したメモ<b id="histCount">0</b></span>
-        <span class="data-note-arrow">▼</span>
-      </button>
+      <button type="button" class="sec-div ach-head" id="histBtn" aria-expanded="false"><span id="histLabel">完了したメモ</span><span class="ach-sum" id="histCount">0件</span><span class="data-note-arrow">▼</span></button>
       <div class="hist-body" id="histBody" hidden></div>
     </div>
-  
   </section>
 
   <section class="card achieve" id="achieveCard" aria-live="polite">
@@ -909,10 +983,11 @@ html.has-photo body{ background-color:transparent !important; background-image:n
       <span class="data-note-arrow">▼</span>
     </button>
     <div class="data-note-body">
-      <p>入力欄にメモを書いて「追加」を押すと、リストに入ります。カメラのボタンで、写真のメモも残せます。</p>
+      <p>入力欄にメモを書いて「＋」を押すと、リストに入ります。カメラのボタンで、写真のメモも残せます。</p>
       <p>メモを左にスワイプすると、完了になります。完了したメモは、「完了したメモ」から見返せます。</p>
       <p>メモの左端の点々マーク（⠿）を、ドラッグして上下に動かすと、順番を入れ替えられます。</p>
       <p>タブを長押しして、そのまま離すと、そのタブの名前と色を変えられます。名前を変えるときは、それまでの達成数を、記録として残すか、引き継ぐかを選べます。長押ししたまま横に動かすと、タブの順番を入れ替えられます。</p>
+      <p>入力欄の下の「カテゴリー」で、色に名前を付けると、メモを分けて表示できます（タブごとに7個まで）。名前を選んでから追加すると、そのカテゴリーに入ります。メモを見出しの下へドラッグして、移すこともできます。</p>
       <p>写真のメモは、タップすると拡大できます。</p>
       <p>背景の模様と色は、「背景の着せ替え」で好きに変えられます。</p>
       <p>「達成の記録」の行を長押しすると、その行の記録だけを、削除したり0に戻したりできます。</p>
@@ -963,7 +1038,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.500 9.300 6.800 9 6 9c-1.700 0-3 1.300-3 3s1.300 3 3 3c.8 0 1.500-.3 2-.8l7.100 4.200c-.1.2-.1.4-.1.600 0 1.600 1.300 2.900 2.900 2.900s2.900-1.300 2.900-2.900S19.600 16.100 18 16.100z"/></svg>
     </button>
   </div>
-  <div class="last-updated">最終更新：2026.12.23</div>
+  <div class="last-updated">最終更新：2026.12.24</div>
 </div>
 <div class="brand-foot"><span class="brand"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></span></div>
 
@@ -1032,8 +1107,17 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     { n: 'ミント',     f: '#BFDDD0', l: '#94C7AF', t: '#DFEEE8', u: '#E5F1EC' },
     { n: 'スカイ',     f: '#C6DAEB', l: '#9DBBD6', t: '#E3EDF5', u: '#E8F0F7' },
     { n: 'ラベンダー', f: '#D3CAE2', l: '#B5A6CE', t: '#E9E5F1', u: '#EDEAF3' },
-    { n: '色なし',     f: '#E2DCDC', l: '#CFC6C7', t: '#FFFFFF', u: '#F6F3F1', none: true }
+    { n: '色なし',     f: '#E2DCDC', l: '#CFC6C7', t: '#FFFFFF', u: '#F6F3F1', none: true },
+    { n: '藍',         f: '#C9CCEB', l: '#A2A8D6', t: '#E4E6F5', u: '#E9EBF7' }
   ];
+  var RAINBOW = [0, 1, 2, 3, 4, 7, 5];   /* 赤・橙・黄・緑・青・藍・紫の順 */
+  var ORDER = RAINBOW.concat(6);
+  function isMemoColor(c){ return c >= 0 && c < COLORS.length && !COLORS[c].none; }
+  function cleanCats(v){
+    var o = {};
+    if(v && typeof v === 'object') RAINBOW.forEach(function(c){ if(typeof v[c] === 'string' && v[c].trim()) o[c] = v[c].trim().slice(0, 5); });
+    return o;
+  }
   var DEFAULT_COLORS = [6, 0, 4, 2, 3];   /* 白・ピンク・スカイ・バター・ミント */
 
   function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -1067,11 +1151,12 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
               name: String(t.name || DEFAULT_TABS[i]).slice(0, 5),
               color: (c >= 0 && c < COLORS.length) ? c : DEFAULT_COLORS[i],
               items: items.filter(function(x){ return x && typeof x.t === 'string'; })
-                          .map(function(x){ var o = { id: String(x.id || uid()), t: x.t }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(mc >= 0 && mc < 6) o.c = mc; return o; }),
+                          .map(function(x){ var o = { id: String(x.id || uid()), t: x.t }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(isMemoColor(mc)) o.c = mc; return o; }),
               done: Math.max(0, parseInt(t.done, 10) || 0),
+              cats: cleanCats(t.cats),
               history: (Array.isArray(t.history) ? t.history : [])
                 .filter(function(x){ return x && typeof x.t === 'string'; })
-                .map(function(x){ var o = { id: String(x.id || uid()), t: x.t, at: parseInt(x.at, 10) || 0 }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(mc >= 0 && mc < 6) o.c = mc; return o; })
+                .map(function(x){ var o = { id: String(x.id || uid()), t: x.t, at: parseInt(x.at, 10) || 0 }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(isMemoColor(mc)) o.c = mc; if(typeof x.cn === 'string' && x.cn) o.cn = x.cn.slice(0, 5); return o; })
                 .slice(0, HIST_MAX)
             };
           });
@@ -1122,6 +1207,46 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   var $breakdown = document.getElementById('breakdown');
   var $toast = document.getElementById('toast');
 
+  /* ===== カテゴリー（色に名前を付ける。タブごと） ===== */
+  var addCat = null, addCatTab = null;
+  function catsOf(tab){ return tab.cats || (tab.cats = {}); }
+  function editCats(){
+    var tab = state.tabs[state.cur];
+    openModal({
+      title: 'カテゴリー',
+      msg: '色ごとに名前を付けます（5文字まで）。<br>名前を空にすると、見出しがなくなります。',
+      cats: catsOf(tab),
+      ok: '保存',
+      onOk: function(v){ tab.cats = v; save(); renderCats(); renderList(); }
+    });
+  }
+  function renderCats(){
+    var bar = document.getElementById('catBar'), tab = state.tabs[state.cur], cats = catsOf(tab);
+    if(addCatTab !== tab){ addCat = null; addCatTab = tab; }
+    if(addCat !== null && !cats[addCat]) addCat = null;
+    bar.innerHTML = '';
+    var any = false;
+    RAINBOW.forEach(function(ci){
+      if(!cats[ci]) return;
+      any = true;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cat-chip';
+      b.setAttribute('aria-pressed', addCat === ci ? 'true' : 'false');
+      b.style.setProperty('--cf', COLORS[ci].f);
+      b.style.setProperty('--cl', COLORS[ci].l);
+      b.style.setProperty('--ct', COLORS[ci].t);
+      b.textContent = cats[ci];
+      b.addEventListener('click', function(){ addCat = (addCat === ci) ? null : ci; renderCats(); });
+      bar.appendChild(b);
+    });
+    var e = document.createElement('button');
+    e.type = 'button'; e.className = 'cat-edit';
+    e.setAttribute('aria-label', 'カテゴリーを編集');
+    e.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>' + (any ? '' : '<span>カテゴリー</span>');
+    e.addEventListener('click', editCats);
+    bar.appendChild(e);
+  }
+
   /* ===== 描画 ===== */
   function renderTabs(){
     $tabs.innerHTML = '';
@@ -1151,7 +1276,25 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   function renderList(){
     $list.innerHTML = '';
     var items = state.tabs[state.cur].items;
-    items.forEach(function(it){
+    var cats = catsOf(state.tabs[state.cur]);
+    var shown = items.filter(function(x){ return x.c === undefined || !cats[x.c]; });
+    RAINBOW.forEach(function(ci){ if(cats[ci]) shown = shown.concat(items.filter(function(x){ return x.c === ci; })); });
+    var lastCat = null;
+    shown.forEach(function(it){
+      if(it.c !== undefined && cats[it.c] && it.c !== lastCat){
+        lastCat = it.c;
+        var h = document.createElement('li');
+        h.className = 'cat-head';
+        h.dataset.c = String(it.c);
+        var hn = document.createElement('span');
+        hn.textContent = cats[it.c];
+        h.style.setProperty('--cl', COLORS[it.c].l);
+        h.style.setProperty('--cf', COLORS[it.c].f);
+        var ln = document.createElement('i');
+        ln.style.borderColor = COLORS[it.c].l;
+        h.appendChild(hn); h.appendChild(ln);
+        $list.appendChild(h);
+      }
       var li = document.createElement('li');
       li.className = 'item';
       li.dataset.id = it.id;
@@ -1188,6 +1331,12 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
 
   function updateEmpty(){
     $empty.hidden = state.tabs[state.cur].items.length > 0;
+    /* 操作のヒント：メモがないときは隠す。並べ替えは2件以上のときだけ */
+    var n = state.tabs[state.cur].items.length;
+    var tips = document.querySelectorAll('.howto-i');
+    document.querySelector('.howto').style.display = n ? '' : 'none';
+    document.getElementById('memoBox').classList.toggle('has', n > 0);
+    if(tips[1]) tips[1].style.display = n > 1 ? '' : 'none';
   }
 
   function totalDone(){
@@ -1250,6 +1399,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
 
   /* ===== 完了したメモ ===== */
   var $hist = document.getElementById('hist');
+  var $histCard = document.getElementById('histCard');
   var $histBtn = document.getElementById('histBtn');
   var $histBody = document.getElementById('histBody');
   var $histCount = document.getElementById('histCount');
@@ -1263,15 +1413,20 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
 
   var freshId = null;
   function flashHist(){
-    $hist.classList.remove('flash');
-    void $hist.offsetWidth;
-    $hist.classList.add('flash');
-    setTimeout(function(){ $hist.classList.remove('flash'); }, 1200);
+    $histCard.classList.remove('flash');
+    void $histCard.offsetWidth;
+    $histCard.classList.add('flash');
+    setTimeout(function(){ $histCard.classList.remove('flash'); }, 1200);
   }
 
   function renderHistory(){
     var h = state.tabs[state.cur].history;
-    $histCount.textContent = h.length + ' 件';
+    $histCount.textContent = h.length + '件';
+    document.getElementById('histLabel').textContent = state.tabs[state.cur].name + 'の完了したメモ';
+    var hc = COLORS[state.tabs[state.cur].color], card = document.getElementById('histCard');
+    card.style.setProperty('--stitch', hc.f);
+    card.style.setProperty('--accent', hc.l);
+    card.style.setProperty('--card-bg', hc.t);
     $hist.classList.toggle('open', histOpen);
     $histBtn.setAttribute('aria-expanded', histOpen ? 'true' : 'false');
     $histBody.hidden = !histOpen;
@@ -1301,6 +1456,15 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
         var d = document.createElement('span');
         d.className = 'h-date';
         d.textContent = fmtDate(x.at);
+        var catName = x.cn || (x.c !== undefined && catsOf(state.tabs[state.cur])[x.c]);
+        if(catName && x.c !== undefined){
+          var tag = document.createElement('span');
+          tag.className = 'h-cat';
+          tag.style.setProperty('--cf', COLORS[x.c].f);
+          tag.style.setProperty('--cl', COLORS[x.c].l);
+          tag.textContent = catName;
+          d.insertBefore(tag, d.firstChild);
+        }
         var btns = document.createElement('div');
         btns.className = 'h-btns';
         var b1 = document.createElement('button');
@@ -1402,17 +1566,17 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     var img = 'none', size = 'auto', pos = '0 0';
     if(bg.pattern === 'check'){
       img = 'linear-gradient(90deg, rgba(' + c + ',' + A(.27) + ') 50%, transparent 50%), linear-gradient(rgba(' + c + ',' + A(.27) + ') 50%, transparent 50%)';
-      size = '28px 28px';
+      size = '28px 28px'; pos = 'calc(50% + 7px) 0';
     }else if(bg.pattern === 'dots'){
       var dg = 'radial-gradient(circle, rgba(' + c + ',' + A(.42) + ') 0 4px, transparent 4.6px)';
       img = dg + ', ' + dg;
-      size = '30px 30px'; pos = '0 0, 15px 15px';
+      size = '30px 30px'; pos = '50% 0, calc(50% + 15px) 15px';
     }else if(bg.pattern === 'tartan'){
       var dk = rgb.map(function(v){ return Math.round(v * 0.55); }).join(',');
       img = 'linear-gradient(90deg, rgba(' + c + ',' + A(.26) + ') 0 34%, transparent 34% 100%), linear-gradient(rgba(' + c + ',' + A(.26) + ') 0 34%, transparent 34% 100%),'
-          + 'linear-gradient(90deg, transparent 0 50%, rgba(' + dk + ',.30) 50% 54%, transparent 54% 66%, rgba(255,255,255,.7) 66% 68%, transparent 68% 100%),'
-          + 'linear-gradient(transparent 0 50%, rgba(' + dk + ',.30) 50% 54%, transparent 54% 66%, rgba(255,255,255,.7) 66% 68%, transparent 68% 100%)';
-      size = '84px 84px';
+          + 'linear-gradient(90deg, transparent 0 50%, rgba(' + dk + ',.30) 50% 54%, transparent 54% 66%, rgba(255,255,255,.7) 66% 68%, transparent 68% 80%, rgba(' + dk + ',.30) 80% 84%, transparent 84% 100%),'
+          + 'linear-gradient(transparent 0 50%, rgba(' + dk + ',.30) 50% 54%, transparent 54% 66%, rgba(255,255,255,.7) 66% 68%, transparent 68% 80%, rgba(' + dk + ',.30) 80% 84%, transparent 84% 100%)';
+      size = '84px 84px'; pos = 'calc(50% + 27.72px) 0';
     }else if(bg.pattern === 'houndstooth'){
       var u = 5, hr = '';
       for(var hy = 0; hy < 8; hy++){ for(var hx = 0; hx < 8; hx++){
@@ -1421,19 +1585,19 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       } }
       var hsv = "<svg xmlns='http://www.w3.org/2000/svg' width='" + (8 * u) + "' height='" + (8 * u) + "' shape-rendering='crispEdges'><g fill='rgb(" + c + ")' fill-opacity='" + A(.4) + "'>" + hr + "</g></svg>";
       img = 'url("data:image/svg+xml,' + encodeURIComponent(hsv) + '")';
-      size = (8 * u) + 'px ' + (8 * u) + 'px';
+      size = (8 * u) + 'px ' + (8 * u) + 'px'; pos = '50% 0';
     }else if(bg.pattern === 'floret'){
-      var ssv = "<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'>" + flowerG(16, 18, 3, 4.2, c) + flowerG(62, 36, 2.6, 3.6, c) + flowerG(30, 68, 2.8, 3.9, c) + "</svg>";
+      var ssv = "<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'>" + flowerG(22, 18, 3, 4.2, c) + flowerG(52, 58, 2.6, 3.6, c) + flowerG(80, 58, 2.6, 3.6, c) + "</svg>";
       img = 'url("data:image/svg+xml,' + encodeURIComponent(ssv) + '")';
-      size = '88px 88px';
+      size = '88px 88px'; pos = 'calc(50% + 22px) 0';
     }else if(bg.pattern === 'stripe'){
       img = 'linear-gradient(90deg, rgba(' + c + ',' + A(.26) + ') 50%, transparent 50%)';
-      size = '28px 28px';
+      size = '28px 28px'; pos = 'calc(50% + 7px) 0';
     }else if(bg.pattern === 'heart'){
       var hp = 'M12 21.2 10.6 20C5.6 15.5 2.3 12.5 2.3 8.8 2.3 5.8 4.6 3.5 7.6 3.5c1.7 0 3.4.8 4.4 2.1 1-1.3 2.7-2.1 4.4-2.1 3 0 5.3 2.3 5.3 5.3 0 3.7-3.3 6.7-8.3 11.2L12 21.2z';
       var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='" + toHex(rgb) + "' fill-opacity='" + A(.5) + "'><path transform='translate(3,3) scale(.62)' d='" + hp + "'/><path transform='translate(25,25) scale(.62)' d='" + hp + "'/></g></svg>";
       img = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-      size = '44px 44px';
+      size = '44px 44px'; pos = 'calc(50% + 11.56px) 0';
     }
     var kk = (bg.scale || 100) / 100;
     if(kk !== 1){
@@ -1550,6 +1714,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     applyBg();
     renderBgUI();
     renderTabs();
+    renderCats();
     renderList();
     renderStats(false);
     renderHistory();
@@ -1579,11 +1744,18 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     var v = $input.value.trim();
     if(!v) return;
     if(state.tabs[state.cur].items.length >= ITEM_MAX){ notifyItemMax(); return; }
-    state.tabs[state.cur].items.unshift({ id: uid(), t: v });
+    var memo = { id: uid(), t: v };
+    if(addCat !== null) memo.c = addCat;
+    state.tabs[state.cur].items.unshift(memo);
     save();
     clearInput();
     renderList();
+    $input.focus({ preventScroll: true });
   });
+
+  function focusInputPC(){
+    if(window.matchMedia && window.matchMedia('(pointer: fine)').matches) $input.focus({ preventScroll: true });
+  }
 
   /* ===== タブ ===== */
   $tabs.addEventListener('click', function(e){
@@ -1595,6 +1767,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     state.cur = i;
     save();
     renderAll();
+    focusInputPC();
   });
 
   var tabHeld = false;
@@ -1737,7 +1910,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     tab.done += 1;
     var hEntry = { id: item.id, t: item.t, at: Date.now() };
     if(item.th) hEntry.th = item.th;
-    if(item.c !== undefined) hEntry.c = item.c;
+    if(item.c !== undefined){ hEntry.c = item.c; var cn = catsOf(tab)[item.c]; if(cn) hEntry.cn = cn; }
     tab.history.unshift(hEntry);
     while(tab.history.length > HIST_MAX){
       var old = tab.history.pop();
@@ -1772,7 +1945,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     setTimeout(function(){
       if(li.parentNode) li.parentNode.removeChild(li);
       updateEmpty();
-      if(state.tabs[state.cur].items.length <= 1) renderList();
+      if(state.tabs[state.cur].items.length <= 1 || $list.querySelector('.cat-head')) renderList();
     }, 480);
 
     freshId = hEntry.id;
@@ -1964,8 +2137,20 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     swipedAt = Date.now();
     li.style.transition = 'transform .15s ease';
     li.style.transform = '';
-    setTimeout(function(){ li.style.transition = ''; li.classList.remove('reordering'); }, 160);
-    var items = state.tabs[state.cur].items;
+    setTimeout(function(){ li.style.transition = ''; li.classList.remove('reordering'); if($list.querySelector('.cat-head')) renderList(); }, 160);
+    var tab = state.tabs[state.cur], cats = catsOf(tab);
+    var items = tab.items;
+    var head = null;
+    for(var n = 0; n < $list.children.length; n++){
+      var el = $list.children[n];
+      if(el === li) break;
+      if(el.classList.contains('cat-head')) head = parseInt(el.dataset.c, 10);
+    }
+    items.forEach(function(x){
+      if(x.id !== li.dataset.id) return;
+      if(head !== null) x.c = head;
+      else if(x.c !== undefined && cats[x.c]) delete x.c;
+    });
     var map = {};
     items.forEach(function(x){ map[x.id] = x; });
     var ordered = [];
@@ -1999,12 +2184,12 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       openModal({
         title: 'メモの編集',
         input: { value: it.t, max: 140, placeholder: 'メモを入力' },
-        colorPick: { value: it.c },
+        colorPick: { value: it.c, cats: state.tabs[state.cur].cats },
         ok: '保存',
         onOk: function(v, cs){
           if(!v && !it.th){ return; }
           it.t = v;
-          if(cs >= 0 && cs < 6) it.c = cs; else delete it.c;
+          if(isMemoColor(cs)) it.c = cs; else delete it.c;
           save();
           renderList();
         }
@@ -2063,17 +2248,41 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     $cb.hidden = !o.colorPick; $cs.innerHTML = '';
     if(o.colorPick){
       colorSel = (o.colorPick.value !== undefined && COLORS[o.colorPick.value]) ? o.colorPick.value : 6;
-      COLORS.forEach(function(c, ci){
+      ORDER.forEach(function(ci){
+        var c = COLORS[ci];
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'sw' + (c.none ? ' sw-none' : '');
+        b.dataset.ci = String(ci);
         b.style.background = c.none ? '#FFFFFF' : c.f;
         b.setAttribute('aria-label', c.none ? '色なし' : c.n);
         b.setAttribute('aria-pressed', ci === colorSel ? 'true' : 'false');
-        b.addEventListener('click', function(){ colorSel = ci; Array.prototype.forEach.call($cs.children, function(x, xi){ x.setAttribute('aria-pressed', xi === ci ? 'true' : 'false'); }); });
+        b.addEventListener('click', function(){ colorSel = ci; Array.prototype.forEach.call($cs.children, function(x){ x.setAttribute('aria-pressed', x.dataset.ci === String(ci) ? 'true' : 'false'); }); showCatName(); });
         $cs.appendChild(b);
       });
     }
-    if(o.multi){
+    function showCatName(){
+      var nm = o.colorPick && o.colorPick.cats && o.colorPick.cats[colorSel];
+      $cb.querySelector('.m-color-label').textContent = 'メモの色' + (nm ? '：' + nm : '');
+    }
+    showCatName();
+    if(o.cats){
+      $mInput.hidden = true;
+      RAINBOW.forEach(function(ci){
+        var row = document.createElement('label');
+        row.className = 'm-cat';
+        var dot = document.createElement('i');
+        dot.style.background = COLORS[ci].f;
+        var inp = document.createElement('input');
+        inp.type = 'text'; inp.autocomplete = 'off'; inp.maxLength = 5;
+        inp.dataset.ci = String(ci);
+        inp.value = o.cats[ci] || '';
+        inp.setAttribute('aria-label', COLORS[ci].n + 'のカテゴリー名');
+        inp.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); $mOk.click(); } });
+        row.appendChild(dot); row.appendChild(inp);
+        $mMulti.appendChild(row);
+      });
+      $mMulti.hidden = false;
+    }else if(o.multi){
       $mInput.hidden = true;
       o.multi.forEach(function(m, n){
         var row = document.createElement('div');
@@ -2094,17 +2303,19 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
         inp.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); $mOk.click(); } });
         var sws = document.createElement('div');
         sws.className = 'swatches';
-        COLORS.forEach(function(c, ci){
+        ORDER.forEach(function(ci){
+          var c = COLORS[ci];
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'sw';
+          b.dataset.ci = String(ci);
           b.style.background = c.none ? '#FFFFFF' : c.f;
           if(c.none) b.classList.add('sw-none');
           b.setAttribute('aria-label', c.n);
           b.setAttribute('aria-pressed', ci === m.color ? 'true' : 'false');
           b.addEventListener('click', function(){
             row.dataset.color = String(ci);
-            Array.prototype.forEach.call(sws.children, function(x, xi){ x.setAttribute('aria-pressed', xi === ci ? 'true' : 'false'); });
+            Array.prototype.forEach.call(sws.children, function(x){ x.setAttribute('aria-pressed', x.dataset.ci === String(ci) ? 'true' : 'false'); });
           });
           sws.appendChild(b);
         });
@@ -2130,14 +2341,16 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     if(o.del) $mDel.textContent = o.del;
     $modal.hidden = false;
     if(o.multi){ setTimeout(function(){ var f = $mMulti.querySelectorAll('input')[o.focus || 0]; if(f){ f.focus(); f.select(); } }, 30); }
-    else if(o.input){ setTimeout(function(){ $mInput.focus(); $mInput.select(); }, 30); }
+    else if(o.input){ setTimeout(function(){ $mInput.focus(); var n = $mInput.value.length; $mInput.setSelectionRange(n, n); $mInput.scrollTop = $mInput.scrollHeight; }, 30); }
   }
   function closeModal(){ $modal.hidden = true; modalOpts = null; }
 
   $mOk.addEventListener('click', function(){
     var o = modalOpts;
     if(!o) return;
-    var v = o.multi
+    var v = o.cats
+      ? (function(){ var r = {}; Array.prototype.forEach.call($mMulti.querySelectorAll('input'), function(x){ r[x.dataset.ci] = x.value; }); return cleanCats(r); })()
+      : o.multi
       ? Array.prototype.map.call($mMulti.querySelectorAll('.m-row'), function(row){ return { name: row.querySelector('input').value.trim(), color: parseInt(row.dataset.color, 10) }; })
       : (o.input ? $mInput.value.trim() : null);
     closeModal();
@@ -2340,6 +2553,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     }
     var id = uid();
     var tabIndex = state.cur;
+    var cat = addCat;
     loadImage(file).then(function(r){
       var full = scaleTo(r.im, 1600, 0.82);
       var thumb = scaleTo(r.im, 240, 0.7);
@@ -2348,7 +2562,9 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     }).then(function(thumb){
       var text = $input.value.trim();
       clearInput();
-      state.tabs[tabIndex].items.unshift({ id: id, t: text, th: thumb });
+      var memo = { id: id, t: text, th: thumb };
+      if(cat !== null) memo.c = cat;
+      state.tabs[tabIndex].items.unshift(memo);
       save();
       if(state.cur === tabIndex) renderList();
     }).catch(function(){
@@ -2503,6 +2719,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
 
   renderAll();
   loadBgPhoto();
+  focusInputPC();
 })();
 </script>
 </body>
