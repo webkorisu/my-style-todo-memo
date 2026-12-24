@@ -434,6 +434,11 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 .sw.sw-none{ border:1.5px solid #CFC6C7; }
 .sw[aria-pressed="true"]{ box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--text-sub); }
 .modal .m-multi input{ margin-bottom:0; }
+.m-multi .swatches, .m-color .swatches{ flex-wrap:wrap; }
+.sw.sw-own{ position:relative; display:inline-block; background:conic-gradient(#F2A7BC, #F5B994, #F2D675, #93D3B5, #8FC3EA, #B9A4E3, #F2A7BC); }
+.sw.sw-own::after{ content:'+'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; color:#fff; pointer-events:none; }
+.sw.sw-own.on::after{ content:''; }
+.modal .m-multi .sw-own input, .modal .m-color .sw-own input{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; cursor:pointer; }
 .m-multi[hidden]{ display:none; }
 .modal [hidden]{ display:none !important; }
 /* ===== 完了したメモ ===== */
@@ -639,7 +644,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
 .bar-row{ display:flex; align-items:center; gap:10px; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .past-label.first{ margin-top:0; }
 .bar-name{ flex-shrink:0; width:4.6em; font-size:12px; font-weight:700; color:var(--text-sub); letter-spacing:.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.bar-track{ flex:1; height:14px; background:#F1EEEE; border-radius:7px; overflow:hidden; }
+.bar-track{ flex:1; height:14px; background:#FAF8F8; border-radius:7px; overflow:hidden; }
 .bar-fill{ height:100%; border-radius:7px; width:0; transition:width .6s cubic-bezier(.3,1.2,.5,1); }
 .bar-num{ flex-shrink:0; width:5.2em; white-space:nowrap; text-align:right; font-size:12px; font-weight:700; color:var(--text); }
 .past-label{
@@ -819,11 +824,13 @@ header .plate, .card.memo-card, .card.achieve, .data-note{ box-shadow:0 5px 14px
 .tab{ box-shadow:0 -1px 7px rgba(120,80,90,.16); }
 .add{ flex-wrap:wrap; row-gap:12px; }
 .input-wrap{ flex:0 0 100%; min-width:0; display:flex; }
-/* 入力欄の下に、カメラと＋を半分ずつ */
+/* 入力欄の下に、カメラと＋を並べる */
 .add .btn-cam, .add .btn-add{ flex:1 1 0; width:auto; height:42px; border-width:5px; }
-/* カメラのふちも、タブの色に合わせる（中の面は白） */
-.add .btn-cam{ background:var(--stitch, #EBC6CD); box-shadow:inset 0 0 0 40px #FFFFFF, 0 0 5px rgba(120,80,90,.2); border-color:rgba(255,255,255,.72) rgba(255,255,255,.5) rgba(255,255,255,.08) rgba(255,255,255,.5); }
-.add .btn-cam:active{ border-color:rgba(255,255,255,.08) rgba(255,255,255,.5) rgba(255,255,255,.72) rgba(255,255,255,.5); }
+/* 大きさは カメラ1：プラス3 */
+.add .btn-add{ flex-grow:3; }
+/* カメラは、＋と同じ形・同じ色（高さが同じに見えるように） */
+.add .btn-cam{ background:var(--stitch, #EBC6CD); box-shadow:0 0 5px rgba(120,80,90,.2); border-color:rgba(255,255,255,.65) rgba(255,255,255,.3) rgba(120,80,90,.16) rgba(255,255,255,.3); }
+.add .btn-cam:active{ border-color:rgba(120,80,90,.16) rgba(255,255,255,.3) rgba(255,255,255,.65) rgba(255,255,255,.3); }
 /* 写真メモも、文字だけのメモと同じ高さに */
 .memo .thumb-btn{ width:34px; height:34px; margin:-5px 0; border-radius:8px; }
 .memo .thumb-btn img{ border-radius:8px; }
@@ -831,15 +838,24 @@ header .plate, .card.memo-card, .card.achieve, .data-note{ box-shadow:0 5px 14px
 .howto{ margin:0 0 8px; }
 .card.memo-card::before{ display:none; }
 /* メモ一覧だけを点線で囲む（メモがないときは枠なし） */
-.memo-box.has{ margin-top:22px; padding:14px 16px 4px; border:1.5px dashed var(--accent, #DDB0BA); border-radius:16px; }
+.memo-box.has{ margin-top:22px; padding:18px 18px 8px; background-repeat:no-repeat; background-size:100% 100%; }
 /* 入力欄・メモ・完了したメモの線も、タブの色に合わせる */
 .add textarea:focus{ border-color:var(--accent, #D9A9B4); }
 .memo, .hist, .hist-body, .hist-item, .h-btn, .memo .thumb-btn img{ border-color:var(--stitch, var(--border)); }
 .memo-card .item .bg{ background:var(--stitch, #F2D6DC); }
 .memo-box .item{ margin-bottom:12px; }
+/* ゴールド・シルバーは、光のすじでキラッと見せる */
+.memo-card.metal .add .btn-cam, .memo-card.metal .add .btn-add{ background:var(--metal); }
+.memo-card.dark-color .add .btn-cam, .memo-card.dark-color .add .btn-add, .memo-card.dark-color .item .bg{ color:#FFFFFF; }
+.memo-card.dark-color .add textarea:focus{ box-shadow:0 0 0 3px rgba(120,80,90,.16); }
+/* 濃い色は下側をこれ以上暗くできないので、白をうすく重ねて側面を見せる */
+.memo-card.dark-color .add .btn-cam, .memo-card.dark-color .add .btn-add{ border-color:rgba(255,255,255,.46) rgba(255,255,255,.32) rgba(255,255,255,.2) rgba(255,255,255,.32); }
+.memo-card.dark-color .add .btn-cam:active, .memo-card.dark-color .add .btn-add:active{ border-color:rgba(255,255,255,.2) rgba(255,255,255,.32) rgba(255,255,255,.46) rgba(255,255,255,.32); }
 .memo-box .howto{ margin-bottom:12px; }
-/* 入力欄とボタンの幅を、メモ一覧に合わせる */
-.memo-card .add{ padding:0 17.5px; }
+/* 入力欄とボタンの幅を、メモ一覧の外枠に合わせる */
+.memo-card .add{ padding:0; }
+/* カードの左右の余白をゆったりめに */
+.card.memo-card{ padding-left:20px; padding-right:20px; }
 /* 完了したメモ：独立した枠（達成の記録と同じ形） */
 .histcard .hist{ margin:0; border:none; border-radius:0; background:transparent; overflow:visible; }
 .histcard .ach-head{ margin-bottom:0; }
@@ -857,7 +873,10 @@ header .plate, .card.memo-card, .card.achieve, .data-note{ box-shadow:0 5px 14px
 .cat-head span{ background:linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)), var(--cf); border-radius:999px; padding:2px 12px 4px; font-size:11px; font-weight:700; color:var(--text); }
 .h-cat{ display:inline-block; background:linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)), var(--cf); border-radius:999px; padding:0 9px 2px; margin-right:8px; color:var(--text); }
 .m-cat{ display:flex; align-items:center; gap:10px; }
-.m-cat i{ flex-shrink:0; width:22px; height:22px; border-radius:50%; }
+.m-cat i{ position:relative; flex-shrink:0; width:28px; height:28px; border-radius:50%; box-shadow:0 0 0 2px #fff, 0 0 0 3px #D9CDD0; }
+.modal .m-cat i input{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; cursor:pointer; }
+.m-cat-back{ flex-shrink:0; background:none; border:0; padding:0; font-family:inherit; font-size:11px; color:var(--text-sub); text-decoration:underline; cursor:pointer; }
+.modal .m-cat input[type="text"]{ flex:1; min-width:0; }
 .modal .m-cat input{ margin:0; padding:6px 12px; }
 .modal .m-multi{ gap:8px; }
 /* カメラと＋を少し下げる */
@@ -865,19 +884,31 @@ header .plate, .card.memo-card, .card.achieve, .data-note{ box-shadow:0 5px 14px
 /* カテゴリーどうしの間を空ける */
 .cat-head{ margin-top:26px; }
 .cat-head:first-child{ margin-top:4px; }
-/* 選んだタブの影は下を切って、カードとの境に線が出ないようにする */
-.tab[aria-selected="true"]:not(.lifting){ clip-path:inset(-10px -10px 0 -10px); margin-bottom:-3px; padding-bottom:10.5px; }
+/* 自分の色は、薄めずにそのまま出す */
+.cat-chip.own[aria-pressed="true"], .cat-head.own span, .h-cat.own{ background:var(--cf); }
+.cat-chip.own.dk[aria-pressed="true"], .cat-head.own.dk span, .h-cat.own.dk{ color:#FFFFFF; }
+.memo.own.dk, .memo.own.dk .txt, .memo.own.dk .txt.dim, .memo.own.dk .grip{ color:#FFFFFF; }
+/* 選んだタブ：色はカードに少し重ねて境目を消す。左右の線は別に描いて、カードの線の内側で必ず止める（はみ出し防止） */
+.tab[aria-selected="true"]:not(.lifting){ border:none; margin-bottom:-5px; padding:10.5px 3.5px 12.5px;
+  clip-path:polygon(-10px -10px, calc(100% + 10px) -10px, calc(100% + 10px) calc(100% - 5px), 100% calc(100% - 5px), 100% calc(100% - 4px), calc(100% - 1.5px) calc(100% - 4px), calc(100% - 1.5px) 100%, 1.5px 100%, 1.5px calc(100% - 4px), 0 calc(100% - 4px), 0 calc(100% - 5px), -10px calc(100% - 5px)); }
+.tab[aria-selected="true"]:not(.lifting)::before{ content:''; position:absolute; top:0; left:0; right:0; bottom:4px;
+  border:1.5px solid var(--cl, var(--accent)); border-bottom:none; border-radius:12px 12px 0 0; pointer-events:none; }
 /* 入力欄の枠を少し目立たせる（タブの色に合わせる） */
 .add textarea{ border:2px solid var(--accent, #DDB0BA); box-shadow:0 2px 7px rgba(120,80,90,.14); }
 .add textarea:focus{ box-shadow:0 0 0 3px var(--stitch, #EBC6CD); }
+/* 完了したメモは、選んでいるタブの色にする */
+#histCard{ background:var(--card-bg, #FFFFFF); border:1.5px solid var(--accent, var(--border)); }
+/* タブの色丸は1段に並べる */
+.modal .swatches.tab-swatches{ flex-wrap:nowrap; justify-content:space-between; gap:4px; padding:0 2px; }
+.tab-swatches .sw{ flex:0 1 24px; width:auto; min-width:0; height:auto; aspect-ratio:1; }
 /* 下の小物も少し浮かせる */
 .x-icon-btn, .last-updated, .brand-foot .brand{ box-shadow:0 3px 9px rgba(120,80,90,.22); }
 /* ヘッダー：小さめ・英語を主役に。上はスマホの時計まわりを避ける */
-header{ padding:calc(30px + env(safe-area-inset-top, 0px)) 20px 20px; }
-header .plate{ padding:7px 24px 8px; border-radius:14px; }
-header .plate h1{ font-size:11px; letter-spacing:.14em; margin-bottom:0; }
-header .plate h2{ font-size:clamp(19px, 5.4vw, 23px); letter-spacing:.08em; }
-@media (min-width:680px){ header{ padding:calc(22px + env(safe-area-inset-top, 0px)) 20px 18px; } }
+header{ padding:calc(30px + env(safe-area-inset-top, 0px)) 20px 42px; }
+header .plate{ padding:5px 16px 6px; border-radius:12px; }
+header .plate h1{ font-size:10.5px; letter-spacing:.12em; margin-bottom:0; }
+header .plate h2{ font-size:clamp(16px, 4.5vw, 19px); letter-spacing:.05em; }
+@media (min-width:680px){ header{ padding:calc(22px + env(safe-area-inset-top, 0px)) 20px 42px; } }
 @media (prefers-reduced-motion: reduce){
   .blk.pop, .num.bump{ animation:none; }
 }
@@ -937,8 +968,16 @@ header .plate h2{ font-size:clamp(19px, 5.4vw, 23px); letter-spacing:.08em; }
 </main>
 
   <section class="card achieve bgcard" id="bgCard">
-    <button type="button" class="sec-div ach-head" id="bgHead" aria-expanded="false"><span>背景の着せ替え</span><span class="data-note-arrow">▼</span></button>
+    <button type="button" class="sec-div ach-head" id="bgHead" aria-expanded="false"><span>着せ替え</span><span class="data-note-arrow">▼</span></button>
     <div class="ach-body">
+      <div class="bg-row">
+        <div class="bg-label" id="frameLabel">メモ一覧の囲み</div>
+        <div class="bg-chips" id="frameChips"></div>
+      </div>
+      <div class="bg-row">
+        <div class="bg-label">スワイプの演出（ハート・星・シャボン玉など）</div>
+        <div class="bg-chips" id="fxChips"></div>
+      </div>
       <div class="bg-row">
         <div class="bg-label">模様</div>
         <div class="bg-chips" id="bgChips"></div>
@@ -985,11 +1024,12 @@ header .plate h2{ font-size:clamp(19px, 5.4vw, 23px); letter-spacing:.08em; }
     <div class="data-note-body">
       <p>入力欄にメモを書いて「＋」を押すと、リストに入ります。カメラのボタンで、写真のメモも残せます。</p>
       <p>メモを左にスワイプすると、完了になります。完了したメモは、「完了したメモ」から見返せます。</p>
+      <p>メモをタップすると、文字と色を直せます（色の一番右の「＋」で、自分の色も作れます）。「削除」で消すこともできます（達成の件数には数えません）。</p>
       <p>メモの左端の点々マーク（⠿）を、ドラッグして上下に動かすと、順番を入れ替えられます。</p>
-      <p>タブを長押しして、そのまま離すと、そのタブの名前と色を変えられます。名前を変えるときは、それまでの達成数を、記録として残すか、引き継ぐかを選べます。長押ししたまま横に動かすと、タブの順番を入れ替えられます。</p>
-      <p>入力欄の下の「カテゴリー」で、色に名前を付けると、メモを分けて表示できます（タブごとに7個まで）。名前を選んでから追加すると、そのカテゴリーに入ります。メモを見出しの下へドラッグして、移すこともできます。</p>
+      <p>タブを長押しして、そのまま離すと、そのタブの名前と色を変えられます。色の一番右の「＋」では、自分で好きな色を作れます（濃い色のときは、ボタンのマークが白になります）。名前を変えるときは、それまでの達成数を、記録として残すか、引き継ぐかを選べます。長押ししたまま横に動かすと、タブの順番を入れ替えられます。</p>
+      <p>入力欄の下の「カテゴリー」で、色に名前を付けると、メモを分けて表示できます（タブごとに7個まで）。名前を選んでから追加すると、そのカテゴリーに入ります。メモを見出しの下へドラッグして、移すこともできます。カテゴリーの編集画面で左の丸をタップすると、色も自由に変えられます。</p>
       <p>写真のメモは、タップすると拡大できます。</p>
-      <p>背景の模様と色は、「背景の着せ替え」で好きに変えられます。</p>
+      <p>背景の模様と色、メモ一覧の囲み、スワイプの演出は、「着せ替え」で好きに変えられます。</p>
       <p>「達成の記録」の行を長押しすると、その行の記録だけを、削除したり0に戻したりできます。</p>
     </div>
   </div>
@@ -1100,6 +1140,10 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   var BG_PATTERNS = ['plain', 'check', 'tartan', 'houndstooth', 'dots', 'stripe', 'heart', 'floret', 'photo'];
   var BG_OLD = { '#F4C4D0': '#F2A7BC', '#F7CDB8': '#F5B994', '#F4E3A1': '#F2D675', '#BFE3D0': '#93D3B5', '#BBD8F0': '#8FC3EA', '#D4C6EC': '#B9A4E3', '#D5CFCF': '#BDB5B5' };   /* 以前の淡い色は、新しい色に置きかえる */
   var DB_NAME = 'yucchiSimpleMemoPhotos';   /* 変更しないこと（写真が消えます） */
+  var BG_METALS = {
+    gold:   { n: 'ゴールド', base: '#C9A24F', st: ['#BD9944', '#F6E7B0', '#D0AE5B', '#C19D4A', '#B08C3C'] },
+    silver: { n: 'シルバー', base: '#A7ADB6', st: ['#A6ACB5', '#F4F6F8', '#BAC0C7', '#A8AEB7', '#959BA4'] }
+  };
   var COLORS = [
     { n: 'ピンク',     f: '#EBC6CD', l: '#DDB0BA', t: '#F5E3E6', u: '#F7E8EB' },
     { n: 'ピーチ',     f: '#F2D0BA', l: '#E2B79A', t: '#F9E8DD', u: '#FAECE3' },
@@ -1108,11 +1152,61 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     { n: 'スカイ',     f: '#C6DAEB', l: '#9DBBD6', t: '#E3EDF5', u: '#E8F0F7' },
     { n: 'ラベンダー', f: '#D3CAE2', l: '#B5A6CE', t: '#E9E5F1', u: '#EDEAF3' },
     { n: '色なし',     f: '#E2DCDC', l: '#CFC6C7', t: '#FFFFFF', u: '#F6F3F1', none: true },
-    { n: '藍',         f: '#C9CCEB', l: '#A2A8D6', t: '#E4E6F5', u: '#E9EBF7' }
+    { n: '藍',         f: '#C9CCEB', l: '#A2A8D6', t: '#E4E6F5', u: '#E9EBF7' },
+    /* ここから下はタブ専用（メモやカテゴリーの色には出さない） */
+    { n: 'ゴールド',   f: '#D4B466', l: '#B8953F', t: '#F7EFDC', u: '#F9F3E6', metal: true, st: ['#BD9944', '#F6E7B0', '#D0AE5B', '#C19D4A', '#B08C3C'] },
+    { n: 'シルバー',   f: '#C3C8CF', l: '#969CA5', t: '#EEF0F2', u: '#F3F4F6', metal: true, st: ['#A6ACB5', '#F4F6F8', '#BAC0C7', '#A8AEB7', '#959BA4'] }
   ];
+  function metalCss(st){ return 'linear-gradient(135deg, ' + st.join(', ') + ')'; }
   var RAINBOW = [0, 1, 2, 3, 4, 7, 5];   /* 赤・橙・黄・緑・青・藍・紫の順 */
   var ORDER = RAINBOW.concat(6);
-  function isMemoColor(c){ return c >= 0 && c < COLORS.length && !COLORS[c].none; }
+  var TAB_ORDER = RAINBOW.concat(8, 9);   /* 白はなし（自分の色で選べる） */
+  /* タブの色：番号（基本の色）か、'#RRGGBB'（自分で作った色） */
+  function isHex(v){ return typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v); }
+  function cleanColor(v, def){
+    if(isHex(v)) return v.toUpperCase();
+    var c = parseInt(v, 10);
+    return (c >= 0 && c < COLORS.length) ? c : def;
+  }
+  /* 明るさの目安（0＝黒、1＝白） */
+  function lumOf(hex){
+    var v = [1, 3, 5].map(function(i){ var x = parseInt(hex.substr(i, 2), 16) / 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+  }
+  /* 作った色はそのまま使い、ふち用・下地用の色を作る */
+  function pal(c){
+    if(!isHex(c)) return COLORS[c];
+    var r = parseInt(c.substr(1, 2), 16) / 255, g = parseInt(c.substr(3, 2), 16) / 255, b = parseInt(c.substr(5, 2), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2, h = 0, sat = 0;
+    if(d){
+      sat = d / (1 - Math.abs(2 * l - 1));
+      h = mx === r ? ((g - b) / d + 6) % 6 : (mx === g ? (b - r) / d + 2 : (r - g) / d + 4);
+      h = Math.round(h * 60);
+    }
+    /* 黒に近い濃い色は、下地の色味を控えて、グレーに近づける */
+    var S = Math.round(Math.min(sat, .6) * (lumOf(c) < .3 ? Math.min(1, d / .4) : 1) * 100);
+    var hsl = function(li){ return 'hsl(' + h + ', ' + S + '%, ' + Math.round(li * 100) + '%)'; };
+    var edge = lumOf(c) < .3 ? c : 'hsl(' + h + ', ' + Math.round(Math.min(sat, 1) * 100) + '%, ' + Math.round(Math.max(0, l - .12) * 100) + '%)';
+    return { n: '自分の色', f: c, l: edge, t: hsl(.92), u: hsl(.94) };
+  }
+  function memoColorOf(v){ return isHex(v) ? v.toUpperCase() : parseInt(v, 10); }
+  /* カテゴリーの色を自分で変えた場合 {色の番号: '#RRGGBB'} */
+  function cleanCatColors(v){
+    var r = {};
+    if(v && typeof v === 'object') RAINBOW.forEach(function(ci){ if(isHex(v[ci])) r[ci] = v[ci].toUpperCase(); });
+    return r;
+  }
+  /* メモ・カテゴリーの色を画面の部品につける。own＝自分の色（そのまま出す） */
+  function paint(el, c, tab){
+    var hex = isHex(c) ? c : ((tab && tab.catColors && tab.catColors[c]) || null);
+    var p = pal(hex || c);
+    el.style.setProperty('--cf', p.f);
+    el.style.setProperty('--cl', p.l);
+    el.style.setProperty('--ct', p.t);
+    if(hex){ el.classList.add('own'); if(lumOf(hex) < .3) el.classList.add('dk'); }
+    return hex;
+  }
+  function isMemoColor(c){ return isHex(c) || c >= 0 && c < COLORS.length && !COLORS[c].none && !COLORS[c].metal; }
   function cleanCats(v){
     var o = {};
     if(v && typeof v === 'object') RAINBOW.forEach(function(c){ if(typeof v[c] === 'string' && v[c].trim()) o[c] = v[c].trim().slice(0, 5); });
@@ -1146,23 +1240,25 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
           s.tabs = s.tabs.map(function(t, i){
             t = t || {};
             var items = Array.isArray(t.items) ? t.items : [];
-            var c = parseInt(t.color, 10);
             return {
               name: String(t.name || DEFAULT_TABS[i]).slice(0, 5),
-              color: (c >= 0 && c < COLORS.length) ? c : DEFAULT_COLORS[i],
+              color: cleanColor(t.color, DEFAULT_COLORS[i]),
+              catColors: cleanCatColors(t.catColors),
+              frame: typeof t.frame === 'string' ? t.frame : undefined,
               items: items.filter(function(x){ return x && typeof x.t === 'string'; })
-                          .map(function(x){ var o = { id: String(x.id || uid()), t: x.t }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(isMemoColor(mc)) o.c = mc; return o; }),
+                          .map(function(x){ var o = { id: String(x.id || uid()), t: x.t }; var th = cleanTh(x.th); if(th) o.th = th; var mc = memoColorOf(x.c); if(isMemoColor(mc)) o.c = mc; return o; }),
               done: Math.max(0, parseInt(t.done, 10) || 0),
               cats: cleanCats(t.cats),
               history: (Array.isArray(t.history) ? t.history : [])
                 .filter(function(x){ return x && typeof x.t === 'string'; })
-                .map(function(x){ var o = { id: String(x.id || uid()), t: x.t, at: parseInt(x.at, 10) || 0 }; var th = cleanTh(x.th); if(th) o.th = th; var mc = parseInt(x.c, 10); if(isMemoColor(mc)) o.c = mc; if(typeof x.cn === 'string' && x.cn) o.cn = x.cn.slice(0, 5); return o; })
+                .map(function(x){ var o = { id: String(x.id || uid()), t: x.t, at: parseInt(x.at, 10) || 0 }; var th = cleanTh(x.th); if(th) o.th = th; var mc = memoColorOf(x.c); if(isMemoColor(mc)) o.c = mc; if(typeof x.cn === 'string' && x.cn) o.cn = x.cn.slice(0, 5); return o; })
                 .slice(0, HIST_MAX)
             };
           });
           var ob = s.bg || {};
           s.bg = (BG_PATTERNS.indexOf(ob.pattern) >= 0 && /^#[0-9a-fA-F]{6}$/.test(ob.color || ''))
             ? { pattern: ob.pattern, color: (BG_OLD[ob.color.toUpperCase()] || ob.color) } : { pattern: 'check', color: '#F2A7BC' };
+          if(BG_METALS[ob.metal]) s.bg.metal = ob.metal;
           s.bg.layout = (ob.layout === 'tile') ? 'tile' : 'cover';
           s.bg.tile = Math.min(260, Math.max(60, parseInt(ob.tile, 10) || 120));
           s.bg.scale = Math.min(220, Math.max(40, parseInt(ob.scale, 10) || 100));
@@ -1171,7 +1267,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
           s.hintSeen = (s.hintSeen === undefined) ? true : !!s.hintSeen;   /* 以前のデータは、お知らせを出さない */
           s.cur = Math.min(4, Math.max(0, parseInt(s.cur, 10) || 0));
           s.past = (Array.isArray(s.past) ? s.past : []).filter(function(x){ return x && typeof x.name === 'string'; })
-            .map(function(x){ var c = parseInt(x.color, 10); return { name: String(x.name).slice(0, 5), color: (c >= 0 && c < COLORS.length) ? c : 0, done: Math.max(0, parseInt(x.done, 10) || 0) }; })
+            .map(function(x){ return { name: String(x.name).slice(0, 5), color: cleanColor(x.color, 0), done: Math.max(0, parseInt(x.done, 10) || 0) }; })
             .filter(function(x){ return x.done > 0; }).slice(0, PAST_MAX);
           if(Array.isArray(s.log)){
             s.log = s.log.map(function(v){ return parseInt(v, 10); })
@@ -1212,12 +1308,14 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   function catsOf(tab){ return tab.cats || (tab.cats = {}); }
   function editCats(){
     var tab = state.tabs[state.cur];
+    var colors = cleanCatColors(tab.catColors);
     openModal({
       title: 'カテゴリー',
-      msg: '色ごとに名前を付けます（5文字まで）。<br>名前を空にすると、見出しがなくなります。',
+      catColors: colors,
+      msg: '色ごとに名前を付けます（5文字まで）。<br>名前を空にすると、見出しがなくなります。<br>左の丸をタップすると、色を変えられます。',
       cats: catsOf(tab),
       ok: '保存',
-      onOk: function(v){ tab.cats = v; save(); renderCats(); renderList(); }
+      onOk: function(v){ tab.cats = v; tab.catColors = colors; save(); renderCats(); renderList(); renderHistory(); }
     });
   }
   function renderCats(){
@@ -1232,9 +1330,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'cat-chip';
       b.setAttribute('aria-pressed', addCat === ci ? 'true' : 'false');
-      b.style.setProperty('--cf', COLORS[ci].f);
-      b.style.setProperty('--cl', COLORS[ci].l);
-      b.style.setProperty('--ct', COLORS[ci].t);
+      paint(b, ci, tab);
       b.textContent = cats[ci];
       b.addEventListener('click', function(){ addCat = (addCat === ci) ? null : ci; renderCats(); });
       bar.appendChild(b);
@@ -1257,18 +1353,25 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', i === state.cur ? 'true' : 'false');
       b.dataset.i = String(i);
-      b.style.setProperty('--c', COLORS[t.color].f);
-      b.style.setProperty('--cl', COLORS[t.color].l);
-      b.style.setProperty('--ct', COLORS[t.color].t);
-      b.style.setProperty('--cu', COLORS[t.color].u);
+      b.style.setProperty('--c', pal(t.color).f);
+      b.style.setProperty('--cl', pal(t.color).l);
+      b.style.setProperty('--ct', pal(t.color).t);
+      b.style.setProperty('--cu', pal(t.color).u);
       b.textContent = t.name;
       $tabs.appendChild(b);
     });
     var mc = document.getElementById('memoCard');
-    var cc = COLORS[state.tabs[state.cur].color];
+    var cc = pal(state.tabs[state.cur].color);
     mc.style.setProperty('--accent', cc.l);
     mc.style.setProperty('--stitch', cc.f);
+    mc.classList.toggle('metal', !!cc.st);
+    if(cc.st) mc.style.setProperty('--metal', metalCss(cc.st));
+    /* 濃い色の上の文字やマークは白にする */
+    var tc = state.tabs[state.cur].color;
+    mc.classList.toggle('dark-color', isHex(tc) && lumOf(tc) < .3);
     mc.style.setProperty('--card-bg', cc.t);
+    drawLace();
+    renderFrameChips();
     mc.classList.toggle('sel-first', state.cur === 0);
     mc.classList.toggle('sel-last', state.cur === 4);
   }
@@ -1288,10 +1391,9 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
         h.dataset.c = String(it.c);
         var hn = document.createElement('span');
         hn.textContent = cats[it.c];
-        h.style.setProperty('--cl', COLORS[it.c].l);
-        h.style.setProperty('--cf', COLORS[it.c].f);
+        paint(h, it.c, state.tabs[state.cur]);
         var ln = document.createElement('i');
-        ln.style.borderColor = COLORS[it.c].l;
+        ln.style.borderColor = h.style.getPropertyValue('--cl');
         h.appendChild(hn); h.appendChild(ln);
         $list.appendChild(h);
       }
@@ -1306,7 +1408,12 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
 
       var row = document.createElement('div');
       row.className = 'memo';
-      if(it.c !== undefined && COLORS[it.c] && !COLORS[it.c].none){ row.style.background = COLORS[it.c].t; row.style.borderColor = COLORS[it.c].l; }
+      if(it.c !== undefined && (isHex(it.c) || (COLORS[it.c] && !COLORS[it.c].none))){
+        /* 自分の色はそのまま、基本の色は淡くぬる */
+        var own = paint(row, it.c, state.tabs[state.cur]);
+        row.style.background = own ? 'var(--cf)' : 'var(--ct)';
+        row.style.borderColor = 'var(--cl)';
+      }
 
       var txt = document.createElement('span');
       txt.className = 'txt';
@@ -1370,7 +1477,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       track.className = 'bar-track';
       var fill = document.createElement('div');
       fill.className = 'bar-fill';
-      fill.style.background = COLORS[t.color].f;
+      var bc = pal(t.color); fill.style.background = bc.st ? metalCss(bc.st) : bc.f;
       track.appendChild(fill);
       var num = document.createElement('span');
       num.className = 'bar-num';
@@ -1423,7 +1530,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     var h = state.tabs[state.cur].history;
     $histCount.textContent = h.length + '件';
     document.getElementById('histLabel').textContent = state.tabs[state.cur].name + 'の完了したメモ';
-    var hc = COLORS[state.tabs[state.cur].color], card = document.getElementById('histCard');
+    var hc = pal(state.tabs[state.cur].color), card = document.getElementById('histCard');
     card.style.setProperty('--stitch', hc.f);
     card.style.setProperty('--accent', hc.l);
     card.style.setProperty('--card-bg', hc.t);
@@ -1460,8 +1567,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
         if(catName && x.c !== undefined){
           var tag = document.createElement('span');
           tag.className = 'h-cat';
-          tag.style.setProperty('--cf', COLORS[x.c].f);
-          tag.style.setProperty('--cl', COLORS[x.c].l);
+          paint(tag, x.c, state.tabs[state.cur]);
           tag.textContent = catName;
           d.insertBefore(tag, d.firstChild);
         }
@@ -1530,7 +1636,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     }
   });
 
-  /* ===== 背景の着せ替え ===== */
+  /* ===== 着せ替え ===== */
   var BG_NAMES = { plain: '無地', check: 'ギンガム', dots: '水玉', stripe: 'ストライプ', heart: 'ハート', tartan: 'タータン', houndstooth: '千鳥格子', floret: '小花', photo: '写真' };
   var BG_COLORS = ['#F2A7BC', '#F5B994', '#F2D675', '#93D3B5', '#8FC3EA', '#B9A4E3', '#BDB5B5'];
   function hexToRgb(h){ return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
@@ -1604,6 +1710,15 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       var scl = function(t){ return t.replace(/(\d+(?:\.\d+)?)px/g, function(m, n){ return (parseFloat(n) * kk).toFixed(1) + 'px'; }); };
       size = scl(size); pos = scl(pos);
     }
+    /* ゴールド・シルバーの無地だけ、斜めに光を1本入れる（模様のときは単色） */
+    var metal = BG_METALS[bg.metal];
+    if(metal && bg.pattern === 'plain'){
+      var fade = Math.max(0, 0.65 - vividT);   /* 「色のこさ」を淡くすると薄くなる */
+      var stops = [['#C4A252', 0], ['#D6BA70', 22], ['#F8ECC0', 36], ['#D9BD74', 50], ['#C6A453', 75], ['#B4913F', 100]];
+      if(bg.metal === 'silver') stops = [['#AAB0B9', 0], ['#C4C9D0', 22], ['#F6F8FA', 36], ['#C6CBD2', 50], ['#ADB3BC', 75], ['#9AA0AA', 100]];
+      img = 'linear-gradient(135deg, ' + stops.map(function(x){ return toHex(mixWhite(hexToRgb(x[0]), fade)) + ' ' + x[1] + '%'; }).join(', ') + ')';
+      size = '100% 100%'; pos = '0 0';
+    }
     root.setProperty('--bg', base);
     root.setProperty('--pat', img);
     root.setProperty('--pat-size', size);
@@ -1625,11 +1740,20 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     var isPreset = false;
     BG_COLORS.forEach(function(c){
       var b = document.createElement('button');
-      var on = state.bg.color.toUpperCase() === c;
+      var on = !state.bg.metal && state.bg.color.toUpperCase() === c;
       if(on) isPreset = true;
       b.type = 'button'; b.className = 'bg-sw' + (on ? ' on' : '');
       b.style.background = c; b.setAttribute('aria-label', '色 ' + c);
-      b.addEventListener('click', function(){ state.bg.color = c; save(); applyBg(); renderBgUI(); });
+      b.addEventListener('click', function(){ delete state.bg.metal; state.bg.color = c; save(); applyBg(); renderBgUI(); });
+      sw.appendChild(b);
+    });
+    Object.keys(BG_METALS).forEach(function(k){
+      var m = BG_METALS[k], b = document.createElement('button');
+      var on = state.bg.metal === k;
+      if(on) isPreset = true;
+      b.type = 'button'; b.className = 'bg-sw' + (on ? ' on' : '');
+      b.style.background = metalCss(m.st); b.setAttribute('aria-label', m.n);
+      b.addEventListener('click', function(){ state.bg.metal = k; state.bg.color = m.base; state.bg.vivid = 65; save(); applyBg(); renderBgUI(); });
       sw.appendChild(b);
     });
     var cu = document.createElement('label');
@@ -1637,8 +1761,8 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     cu.setAttribute('aria-label', '好きな色を選ぶ');
     var inp = document.createElement('input');
     inp.type = 'color'; inp.value = state.bg.color;
-    inp.addEventListener('input', function(){ state.bg.color = inp.value.toUpperCase(); applyBg(); });
-    inp.addEventListener('change', function(){ state.bg.color = inp.value.toUpperCase(); save(); applyBg(); renderBgUI(); });
+    inp.addEventListener('input', function(){ delete state.bg.metal; state.bg.color = inp.value.toUpperCase(); applyBg(); });
+    inp.addEventListener('change', function(){ delete state.bg.metal; state.bg.color = inp.value.toUpperCase(); save(); applyBg(); renderBgUI(); });
     cu.appendChild(inp); sw.appendChild(cu);
     var isPhoto = state.bg.pattern === 'photo';
     document.getElementById('bgColorRow').hidden = isPhoto;
@@ -1649,6 +1773,15 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     document.getElementById('bgPhotoRow').hidden = !isPhoto;
     document.getElementById('bgPhotoBtn').textContent = bgPhotoUrl ? '写真を選びなおす' : '写真を選ぶ';
     document.getElementById('bgPhotoDel').hidden = !bgPhotoUrl;
+    renderFrameChips();
+    var fx = document.getElementById('fxChips'); fx.innerHTML = '';
+    [[true, 'オン'], [false, 'オフ']].forEach(function(x){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'bg-chip' + ((state.fx !== false) === x[0] ? ' on' : '');
+      b.textContent = x[1];
+      b.addEventListener('click', function(){ state.fx = x[0]; save(); renderBgUI(); });
+      fx.appendChild(b);
+    });
     var lc = document.getElementById('bgLayoutChips'); lc.innerHTML = '';
     [['cover', 'ぜんぶに広げる'], ['tile', 'くり返して並べる']].forEach(function(x){
       var b = document.createElement('button');
@@ -1753,6 +1886,84 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     $input.focus({ preventScroll: true });
   });
 
+  /* メモ一覧の囲み（タブごと：細線／太線／二重線／ドット／レース） */
+  var FRAMES = [['thin', '細線'], ['bold', '太線'], ['double', '二重線'], ['dot', 'ドット'], ['lace', 'レース']];
+  /* タブごとの設定。なければ、前に全体で選んだもの。以前の「点線」はドットにする */
+  function frameKind(){
+    var k = state.tabs[state.cur].frame || state.frame;
+    if(k === 'dash') k = 'dot';
+    return FRAMES.some(function(x){ return x[0] === k; }) ? k : 'lace';
+  }
+  function renderFrameChips(){
+    var fc = document.getElementById('frameChips'); fc.innerHTML = '';
+    document.getElementById('frameLabel').textContent = 'メモ一覧の囲み（' + state.tabs[state.cur].name + '）';
+    FRAMES.forEach(function(x){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'bg-chip' + (frameKind() === x[0] ? ' on' : '');
+      b.textContent = x[1];
+      b.addEventListener('click', function(){ state.tabs[state.cur].frame = x[0]; save(); drawLace(); renderFrameChips(); });
+      fc.appendChild(b);
+    });
+  }
+  function drawLace(){
+    var box = document.getElementById('memoBox');
+    var W = box.offsetWidth, H = box.offsetHeight;
+    if(!box.classList.contains('has') || !W || !H){ box.style.backgroundImage = ''; return; }
+    var st = document.getElementById('memoCard').style, body;
+    var kind = frameKind();
+    if(kind === 'dot'){
+      /* 丸が切れないように少し内側に描き、一周がちょうど割り切れる間かくにする */
+      var dw = W - 4, dh = H - 4, dr = 15, len = 2 * (dw - 2 * dr) + 2 * (dh - 2 * dr) + 2 * Math.PI * dr;
+      var step = len / Math.round(len / 6);
+      body = "<rect x='2' y='2' width='" + dw + "' height='" + dh + "' rx='" + dr + "' fill='none' stroke='" + st.getPropertyValue('--accent') + "' stroke-width='2.6' stroke-linecap='round' stroke-dasharray='0 " + step + "'/>";
+    }else if(kind === 'thin'){
+      body = "<rect x='1' y='1' width='" + (W - 2) + "' height='" + (H - 2) + "' rx='17' fill='none' stroke='" + st.getPropertyValue('--accent') + "' stroke-width='1.5'/>";
+    }else if(kind === 'bold'){
+      /* 二重線の外側から内側までと同じくらいの幅の、1本の線 */
+      body = "<rect x='3' y='3' width='" + (W - 6) + "' height='" + (H - 6) + "' rx='15' fill='none' stroke='" + st.getPropertyValue('--stitch') + "' stroke-width='5.5'/>";
+    }else if(kind === 'double'){
+      var line = "' fill='none' stroke='" + st.getPropertyValue('--accent') + "' stroke-width='1.5'/>";
+      body = "<rect x='1' y='1' width='" + (W - 2) + "' height='" + (H - 2) + "' rx='17" + line
+        + "<rect x='5' y='5' width='" + (W - 10) + "' height='" + (H - 10) + "' rx='13" + line;
+    }else{
+      /* 角も同じ間かくで丸が並ぶように、角丸の線にそって置く */
+      var r = 8, R = 14, w = W - 2 * r, h = H - 2 * r, a = w - 2 * R, v = h - 2 * R, q = Math.PI * R / 2;
+      var P = 2 * a + 2 * v + 4 * q, c = '';
+      var at = function(d){
+        var cx = [r + w - R, r + w - R, r + R, r + R], cy = [r + R, r + h - R, r + h - R, r + R];
+        var len = [a / 2, q, v, q, a, q, v, q, a / 2], i = 0, t;
+        while(i < 8 && d > len[i]){ d -= len[i]; i++; }
+        if(i === 0) return [W / 2 + d, r];
+        if(i === 2) return [r + w, r + R + d];
+        if(i === 4) return [r + w - R - d, r + h];
+        if(i === 6) return [r, r + h - R - d];
+        if(i === 8) return [r + R + d, r];
+        var k = (i - 1) / 2; t = (k - 1) * Math.PI / 2 + d / R;
+        return [cx[k] + R * Math.cos(t), cy[k] + R * Math.sin(t)];
+      };
+      /* 四隅のちょうど角に丸を1つ置き、その間を同じ大きさ・同じ間かくで並べる */
+      var dot = function(d, rr){ var p = at(d % P); c += "<circle cx='" + p[0].toFixed(2) + "' cy='" + p[1].toFixed(2) + "' r='" + rr + "'/>"; };
+      var corner = a / 2 + q / 2;
+      [v + q, a + q, v + q, a + q].forEach(function(len){
+        dot(corner, r);
+        var m = Math.max(1, Math.round(len / 13));
+        for(var j = 1; j < m; j++) dot(corner + len * j / m, r);
+        corner += len;
+      });
+      body = "<g fill='" + st.getPropertyValue('--stitch') + "'>" + c + "<rect x='" + r + "' y='" + r + "' width='" + w + "' height='" + h + "' rx='" + R + "'/></g>"
+        + "<rect x='" + (r + 1) + "' y='" + (r + 1) + "' width='" + (w - 2) + "' height='" + (h - 2) + "' rx='" + (R - 1) + "' fill='#FFFFFF'/>";
+    }
+    var shine = pal(state.tabs[state.cur].color).st;
+    if(shine){
+      var def = "<defs><linearGradient id='m' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='" + W + "' y2='" + H + "'>"
+        + shine.map(function(col, i){ return "<stop offset='" + (i / (shine.length - 1)) + "' stop-color='" + col + "'/>"; }).join('') + "</linearGradient></defs>";
+      body = def + body.replace(/(fill|stroke)='#(?!FFFFFF)[0-9A-Fa-f]{6}'/g, "$1='url(#m)'");
+    }
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + H + "'>" + body + "</svg>";
+    box.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+  if(window.ResizeObserver) new ResizeObserver(drawLace).observe(document.getElementById('memoBox'));
+  else window.addEventListener('resize', drawLace);
   function focusInputPC(){
     if(window.matchMedia && window.matchMedia('(pointer: fine)').matches) $input.focus({ preventScroll: true });
   }
@@ -2030,6 +2241,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   var HEART_SVG = '<svg viewBox="0 0 24 24"><path fill="COLOR" d="M12 21.2 10.6 20C5.6 15.5 2.3 12.5 2.3 8.8 2.3 5.8 4.6 3.5 7.6 3.5c1.7 0 3.4.8 4.4 2.1 1-1.3 2.7-2.1 4.4-2.1 3 0 5.3 2.3 5.3 5.3 0 3.700-3.300 6.700-8.300 11.200L12 21.200z"/></svg>';
   var FLOWER_SVG = '<svg viewBox="0 0 24 24"><g fill="COLOR"><circle cx="12" cy="5.5" r="4.6"/><circle cx="18.2" cy="10" r="4.6"/><circle cx="15.800" cy="17.400" r="4.600"/><circle cx="8.200" cy="17.400" r="4.600"/><circle cx="5.800" cy="10" r="4.600"/></g><circle cx="12" cy="12" r="2.800" fill="#FFE9A8"/></svg>';
   function sparkle(li, n, x0, x1, theme){
+    if(state.fx === false) return;
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     theme = theme || li._theme || 'star';
     n = Math.max(1, Math.round(n * (THEME_COUNT[theme] || 1)));
@@ -2184,8 +2396,26 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       openModal({
         title: 'メモの編集',
         input: { value: it.t, max: 140, placeholder: 'メモを入力' },
-        colorPick: { value: it.c, cats: state.tabs[state.cur].cats },
+        colorPick: { value: it.c, cats: state.tabs[state.cur].cats, catColors: state.tabs[state.cur].catColors },
         ok: '保存',
+        del: '削除',
+        onDel: function(){
+          /* 間違えて押しても大丈夫なように、もう一度たしかめる。達成の件数には数えない */
+          var tab = state.tabs[state.cur];
+          openModal({
+            title: 'メモの削除',
+            msg: 'このメモを削除します。<br>元には戻せません。',
+            ok: '削除',
+            onOk: function(){
+              var j = tab.items.indexOf(it);
+              if(j < 0) return;
+              if(it.th) idbDel(it.id).catch(function(){});
+              tab.items.splice(j, 1);
+              save();
+              renderAll();
+            }
+          });
+        },
         onOk: function(v, cs){
           if(!v && !it.th){ return; }
           it.t = v;
@@ -2247,18 +2477,37 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     var $cb = document.getElementById('mColorBox'), $cs = document.getElementById('mColor');
     $cb.hidden = !o.colorPick; $cs.innerHTML = '';
     if(o.colorPick){
-      colorSel = (o.colorPick.value !== undefined && COLORS[o.colorPick.value]) ? o.colorPick.value : 6;
+      colorSel = (o.colorPick.value !== undefined && isMemoColor(o.colorPick.value)) ? o.colorPick.value : 6;
       ORDER.forEach(function(ci){
         var c = COLORS[ci];
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'sw' + (c.none ? ' sw-none' : '');
         b.dataset.ci = String(ci);
-        b.style.background = c.none ? '#FFFFFF' : c.f;
+        b.style.background = c.none ? '#FFFFFF' : ((o.colorPick.catColors && o.colorPick.catColors[ci]) || c.f);
         b.setAttribute('aria-label', c.none ? '色なし' : c.n);
         b.setAttribute('aria-pressed', ci === colorSel ? 'true' : 'false');
         b.addEventListener('click', function(){ colorSel = ci; Array.prototype.forEach.call($cs.children, function(x){ x.setAttribute('aria-pressed', x.dataset.ci === String(ci) ? 'true' : 'false'); }); showCatName(); });
         $cs.appendChild(b);
       });
+      /* 自分で色を作る */
+      var own = document.createElement('label');
+      own.className = 'sw sw-own';
+      own.dataset.ci = 'own';
+      var pick = document.createElement('input');
+      pick.type = 'color';
+      pick.value = isHex(colorSel) ? colorSel : '#8FA8C8';
+      pick.setAttribute('aria-label', '自分で色を作る');
+      var showOwn = function(hex){ own.classList.add('on'); own.style.background = hex; own.setAttribute('aria-pressed', 'true'); };
+      if(isHex(colorSel)) showOwn(colorSel); else own.setAttribute('aria-pressed', 'false');
+      var choose = function(){
+        colorSel = pick.value.toUpperCase();
+        Array.prototype.forEach.call($cs.children, function(x){ x.setAttribute('aria-pressed', 'false'); });
+        showOwn(colorSel); showCatName();
+      };
+      pick.addEventListener('input', choose);
+      pick.addEventListener('change', choose);
+      own.appendChild(pick);
+      $cs.appendChild(own);
     }
     function showCatName(){
       var nm = o.colorPick && o.colorPick.cats && o.colorPick.cats[colorSel];
@@ -2268,17 +2517,33 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     if(o.cats){
       $mInput.hidden = true;
       RAINBOW.forEach(function(ci){
-        var row = document.createElement('label');
+        var row = document.createElement('div');
         row.className = 'm-cat';
         var dot = document.createElement('i');
-        dot.style.background = COLORS[ci].f;
+        var pick = document.createElement('input');
+        pick.type = 'color';
+        pick.setAttribute('aria-label', COLORS[ci].n + 'の色を変える');
+        var back = document.createElement('button');
+        back.type = 'button'; back.className = 'm-cat-back'; back.textContent = 'もどす';
+        var show = function(){
+          var hex = o.catColors[ci];
+          dot.style.background = hex || COLORS[ci].f;
+          pick.value = hex || COLORS[ci].f;
+          back.style.visibility = hex ? "visible" : "hidden";
+        };
+        var set = function(){ o.catColors[ci] = pick.value.toUpperCase(); dot.style.background = pick.value; back.style.visibility = "visible"; };
+        pick.addEventListener('input', set);
+        pick.addEventListener('change', set);
+        back.addEventListener('click', function(){ delete o.catColors[ci]; show(); });
+        show();
+        dot.appendChild(pick);
         var inp = document.createElement('input');
         inp.type = 'text'; inp.autocomplete = 'off'; inp.maxLength = 5;
         inp.dataset.ci = String(ci);
         inp.value = o.cats[ci] || '';
         inp.setAttribute('aria-label', COLORS[ci].n + 'のカテゴリー名');
         inp.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); $mOk.click(); } });
-        row.appendChild(dot); row.appendChild(inp);
+        row.appendChild(dot); row.appendChild(inp); row.appendChild(back);
         $mMulti.appendChild(row);
       });
       $mMulti.hidden = false;
@@ -2302,14 +2567,14 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
         inp.placeholder = m.placeholder;
         inp.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); $mOk.click(); } });
         var sws = document.createElement('div');
-        sws.className = 'swatches';
-        ORDER.forEach(function(ci){
+        sws.className = 'swatches tab-swatches';
+        TAB_ORDER.forEach(function(ci){
           var c = COLORS[ci];
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'sw';
           b.dataset.ci = String(ci);
-          b.style.background = c.none ? '#FFFFFF' : c.f;
+          b.style.background = c.none ? '#FFFFFF' : (c.st ? metalCss(c.st) : c.f);
           if(c.none) b.classList.add('sw-none');
           b.setAttribute('aria-label', c.n);
           b.setAttribute('aria-pressed', ci === m.color ? 'true' : 'false');
@@ -2319,6 +2584,26 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
           });
           sws.appendChild(b);
         });
+        /* 自分で色を作る（端末の色えらびを使う） */
+        var own = document.createElement('label');
+        own.className = 'sw sw-own';
+        own.dataset.ci = 'own';
+        var pick = document.createElement('input');
+        pick.type = 'color';
+        pick.value = isHex(m.color) ? m.color : '#8FA8C8';
+        pick.setAttribute('aria-label', '自分で色を作る');
+        var showOwn = function(hex){ own.classList.add('on'); own.style.background = pal(hex).f; own.setAttribute('aria-pressed', 'true'); };
+        if(isHex(m.color)) showOwn(m.color); else own.setAttribute('aria-pressed', 'false');
+        var choose = function(){
+          var hex = pick.value.toUpperCase();
+          row.dataset.color = hex;
+          Array.prototype.forEach.call(sws.children, function(x){ x.setAttribute('aria-pressed', 'false'); });
+          showOwn(hex);
+        };
+        pick.addEventListener('input', choose);
+        pick.addEventListener('change', choose);
+        own.appendChild(pick);
+        sws.appendChild(own);
         col.appendChild(inp);
         col.appendChild(sws);
         row.appendChild(no);
@@ -2340,7 +2625,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     $mCancel.hidden = !!o.single;
     if(o.del) $mDel.textContent = o.del;
     $modal.hidden = false;
-    if(o.multi){ setTimeout(function(){ var f = $mMulti.querySelectorAll('input')[o.focus || 0]; if(f){ f.focus(); f.select(); } }, 30); }
+    if(o.multi){ setTimeout(function(){ var f = $mMulti.querySelectorAll('input')[o.focus || 0]; if(f){ f.focus(); if(f.type === 'text'){ var n = f.value.length; f.setSelectionRange(n, n); } } }, 30); }
     else if(o.input){ setTimeout(function(){ $mInput.focus(); var n = $mInput.value.length; $mInput.setSelectionRange(n, n); $mInput.scrollTop = $mInput.scrollHeight; }, 30); }
   }
   function closeModal(){ $modal.hidden = true; modalOpts = null; }
@@ -2349,9 +2634,9 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     var o = modalOpts;
     if(!o) return;
     var v = o.cats
-      ? (function(){ var r = {}; Array.prototype.forEach.call($mMulti.querySelectorAll('input'), function(x){ r[x.dataset.ci] = x.value; }); return cleanCats(r); })()
+      ? (function(){ var r = {}; Array.prototype.forEach.call($mMulti.querySelectorAll('input[type="text"]'), function(x){ r[x.dataset.ci] = x.value; }); return cleanCats(r); })()
       : o.multi
-      ? Array.prototype.map.call($mMulti.querySelectorAll('.m-row'), function(row){ return { name: row.querySelector('input').value.trim(), color: parseInt(row.dataset.color, 10) }; })
+      ? Array.prototype.map.call($mMulti.querySelectorAll('.m-row'), function(row){ return { name: row.querySelector('input').value.trim(), color: cleanColor(row.dataset.color, 6) }; })
       : (o.input ? $mInput.value.trim() : null);
     closeModal();
     if(o.onOk) o.onOk(v, colorSel);
