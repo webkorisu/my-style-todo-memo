@@ -714,7 +714,7 @@ html.has-photo body{ background-color:transparent !important; background-image:n
   background:#FFFAFA; outline:none; margin-bottom:14px;
 }
 .modal input:focus, .modal textarea:focus{ border-color:#D9A9B4; }
-.modal textarea{ display:block; line-height:1.6; min-height:46px; max-height:200px; resize:none; overflow-y:auto; }
+.modal textarea{ display:block; line-height:1.6; min-height:46px; max-height:max(200px, 45vh); resize:none; overflow-y:auto; }
 .m-actions{ display:flex; gap:8px; justify-content:center; }
 .m-btn{
   flex:1;
@@ -1078,7 +1078,7 @@ header .plate h2{ font-size:clamp(16px, 4.5vw, 19px); letter-spacing:.05em; }
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.500 9.300 6.800 9 6 9c-1.700 0-3 1.300-3 3s1.300 3 3 3c.8 0 1.500-.3 2-.8l7.100 4.200c-.1.2-.1.4-.1.600 0 1.600 1.300 2.900 2.900 2.900s2.900-1.300 2.900-2.900S19.600 16.100 18 16.100z"/></svg>
     </button>
   </div>
-  <div class="last-updated">最終更新：2026.12.24</div>
+  <div class="last-updated">最終更新：2026.12.26</div>
 </div>
 <div class="brand-foot"><span class="brand"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></span></div>
 
@@ -1226,7 +1226,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       log: [],
       past: [],
       hintSeen: false,
-      bg: { pattern: 'check', color: '#F2A7BC', layout: 'cover', tile: 120, clear: 55, vivid: 0, scale: 100 },
+      bg: { pattern: 'stripe', color: '#BFB2A2', layout: 'cover', tile: 120, clear: 55, vivid: 0, scale: 100 },
       tabs: DEFAULT_TABS.map(function(n, i){ return { name: n, color: DEFAULT_COLORS[i], items: [], done: 0, history: [] }; })
     };
   }
@@ -1257,7 +1257,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
           });
           var ob = s.bg || {};
           s.bg = (BG_PATTERNS.indexOf(ob.pattern) >= 0 && /^#[0-9a-fA-F]{6}$/.test(ob.color || ''))
-            ? { pattern: ob.pattern, color: (BG_OLD[ob.color.toUpperCase()] || ob.color) } : { pattern: 'check', color: '#F2A7BC' };
+            ? { pattern: ob.pattern, color: (BG_OLD[ob.color.toUpperCase()] || ob.color) } : { pattern: 'stripe', color: '#BFB2A2' };
           if(BG_METALS[ob.metal]) s.bg.metal = ob.metal;
           s.bg.layout = (ob.layout === 'tile') ? 'tile' : 'cover';
           s.bg.tile = Math.min(260, Math.max(60, parseInt(ob.tile, 10) || 120));
@@ -1693,7 +1693,8 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
       img = 'url("data:image/svg+xml,' + encodeURIComponent(hsv) + '")';
       size = (8 * u) + 'px ' + (8 * u) + 'px'; pos = '50% 0';
     }else if(bg.pattern === 'floret'){
-      var ssv = "<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'>" + flowerG(22, 18, 3, 4.2, c) + flowerG(52, 58, 2.6, 3.6, c) + flowerG(80, 58, 2.6, 3.6, c) + "</svg>";
+      /* 同じ大きさの花を、水玉のようにななめにずらして並べる（左右対称） */
+      var ssv = "<svg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'>" + flowerG(22, 22, 3, 4.2, c) + flowerG(66, 66, 3, 4.2, c) + "</svg>";
       img = 'url("data:image/svg+xml,' + encodeURIComponent(ssv) + '")';
       size = '88px 88px'; pos = 'calc(50% + 22px) 0';
     }else if(bg.pattern === 'stripe'){
@@ -1834,7 +1835,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   });
   document.getElementById('bgReset').addEventListener('click', function(){
     idbDel('__bg__').catch(function(){}); bgPhotoUrl = null;
-    state.bg = { pattern: 'check', color: '#F2A7BC', layout: 'cover', tile: 120, clear: 55, vivid: 0, scale: 100 }; save(); applyBg(); renderBgUI();
+    state.bg = { pattern: 'stripe', color: '#BFB2A2', layout: 'cover', tile: 120, clear: 55, vivid: 0, scale: 100 }; save(); applyBg(); renderBgUI();
   });
 
   var $firstHint = document.getElementById('firstHint');
@@ -2177,6 +2178,7 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     if(!row) return;
     var li = row.parentNode;
     if(li._done) return;
+    li._mouse = e.pointerType === 'mouse';
     drag = { row: row, li: li, x: e.clientX, y: e.clientY, dx: 0, on: false, pid: e.pointerId };
   });
 
@@ -2285,7 +2287,8 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   }
   var lastSpark = 0;
 
-  function threshold(li){ return Math.min(110, li.offsetWidth * 0.35); }
+  /* 完了になる距離。マウス・トラックパッドは動かせる距離が短いので、指より短くする */
+  function threshold(li){ return li._mouse ? Math.min(55, li.offsetWidth * 0.2) : Math.min(110, li.offsetWidth * 0.35); }
 
   function endDrag(e, cancelled){
     if(!drag || e.pointerId !== drag.pid) return;
@@ -2304,6 +2307,12 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
   }
   $list.addEventListener('pointerup', function(e){ endDrag(e, false); });
   $list.addEventListener('pointercancel', function(e){ endDrag(e, true); });
+  /* 途中で止まらないように：指やマウスを離した合図を取りこぼしたときは、元の位置に戻す */
+  window.addEventListener('pointerup', function(e){ endDrag(e, false); });
+  window.addEventListener('pointercancel', function(e){ endDrag(e, true); });
+  window.addEventListener('pointermove', function(e){ if(drag && e.pointerType === 'mouse' && e.buttons === 0) endDrag(e, true); });
+  window.addEventListener('blur', function(){ if(drag) endDrag({ pointerId: drag.pid }, true); });
+  $list.addEventListener('lostpointercapture', function(e){ if(drag && drag.on && e.target === drag.row) endDrag(e, true); });
 
   /* ===== 順番の入れ替え ===== */
   var ro = null;
@@ -2625,8 +2634,9 @@ document.addEventListener('DOMContentLoaded', function(){ var b = document.getEl
     $mCancel.hidden = !!o.single;
     if(o.del) $mDel.textContent = o.del;
     $modal.hidden = false;
+    if(o.input) sizeArea($mInput);   /* 画面に出してから高さを合わせる（全文が見えるように） */
     if(o.multi){ setTimeout(function(){ var f = $mMulti.querySelectorAll('input')[o.focus || 0]; if(f){ f.focus(); if(f.type === 'text'){ var n = f.value.length; f.setSelectionRange(n, n); } } }, 30); }
-    else if(o.input){ setTimeout(function(){ $mInput.focus(); var n = $mInput.value.length; $mInput.setSelectionRange(n, n); $mInput.scrollTop = $mInput.scrollHeight; }, 30); }
+    else if(o.input){ setTimeout(function(){ sizeArea($mInput); $mInput.focus(); var n = $mInput.value.length; $mInput.setSelectionRange(n, n); $mInput.scrollTop = $mInput.scrollHeight; }, 30); }
   }
   function closeModal(){ $modal.hidden = true; modalOpts = null; }
 
